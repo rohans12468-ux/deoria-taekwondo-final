@@ -5,9 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Deoria Taekwondo Association</title>
 <meta name="description" content="Official website of Deoria Taekwondo Association — Modern style Taekwondo training, discipline, fitness, self-defense and championship preparation."/>
+<link rel="canonical" href="https://deoria-taekwondo.netlify.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deoria Taekwondo Association">
+<meta property="og:title" content="Deoria Taekwondo Association | Training in Deoria">
+<meta property="og:description" content="Taekwondo training, competition preparation, and community in Deoria, Uttar Pradesh.">
+<meta property="og:url" content="https://deoria-taekwondo.netlify.app/">
+<meta property="og:image" content="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1789852003/WhatsApp_Image_2026-09-20_at_2.34.45_AM_dsdegi.jpg">
+<meta property="og:image:alt" content="Coach Girish Singh of Deoria Taekwondo Association">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deoria Taekwondo Association | Training in Deoria">
+<meta name="twitter:description" content="Taekwondo training, competition preparation, and community in Deoria, Uttar Pradesh.">
+<meta name="twitter:image" content="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1789852003/WhatsApp_Image_2026-09-20_at_2.34.45_AM_dsdegi.jpg">
 
 <!-- Favicon -->
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "Deoria Taekwondo Association",
+  "url": "https://deoria-taekwondo.netlify.app/",
+  "logo": "https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png",
+  "image": "https://res.cloudinary.com/dl4pvlmzt/image/upload/v1789852003/WhatsApp_Image_2026-09-20_at_2.34.45_AM_dsdegi.jpg",
+  "description": "Taekwondo training and competition preparation in Deoria, Uttar Pradesh."
+}
+</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
@@ -118,10 +144,10 @@ header.scrolled{background:rgba(7,9,26,0.95);}
   letter-spacing:2px;color:var(--white);
 }
 .logo-text p{font-size:10px;color:var(--gold);letter-spacing:2px;margin-top:1px;}
-.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links{display:flex;flex:1 1 auto;justify-content:center;gap:clamp(10px,1.1vw,16px);align-items:center;white-space:nowrap;}
 .nav-links a{
   color:var(--muted);text-decoration:none;font-weight:500;
-  font-size:13px;letter-spacing:.5px;text-transform:uppercase;
+  font-size:12px;letter-spacing:.3px;text-transform:uppercase;
   transition:.3s;position:relative;
 }
 .nav-links a::after{
@@ -133,7 +159,7 @@ header.scrolled{background:rgba(7,9,26,0.95);}
 .nav-cta{
   background:var(--red);color:white;padding:9px 22px;
   border-radius:4px;font-size:13px;font-weight:600;
-  border:none;cursor:pointer;letter-spacing:.5px;transition:.3s;
+  border:none;cursor:pointer;letter-spacing:.5px;transition:.3s;white-space:nowrap;flex:0 0 auto;
 }
 .nav-cta:hover{background:#e01020;box-shadow:0 8px 25px var(--red-glow);}
 .mobile-toggle{display:none;background:none;border:1px solid var(--glass-border);
@@ -145,7 +171,7 @@ header.scrolled{background:rgba(7,9,26,0.95);}
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;
 }
-.hero video{position:absolute;width:100%;height:100%;object-fit:cover;z-index:0;}
+.hero-image{position:absolute;inset:0;z-index:0;background-image:url('https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782658645/WhatsApp_Image_2026-06-28_at_3.48.51_PM_1_rqkigp.jpg');background-position:center 38%;background-size:cover;background-repeat:no-repeat;transform:scale(1.01);}
 .hero-overlay{
   position:absolute;inset:0;z-index:1;
   background:linear-gradient(135deg,rgba(7,9,26,0.85) 40%,rgba(200,16,46,0.15));
@@ -214,9 +240,6 @@ header.scrolled{background:rgba(7,9,26,0.95);}
   border:1px solid var(--glass-border);border-radius:8px;
   padding:12px 18px;
 }
-.hero-stat-link{color:inherit;text-decoration:none;transition:border-color .2s,background .2s;}
-.hero-stat-link:hover,.hero-stat-link:focus-visible{border-color:var(--gold);background:rgba(255,255,255,.08);outline:none;}
-.hero-stat-link:focus-visible{box-shadow:0 0 0 3px rgba(240,180,41,.35);}
 .hero-stat-pill h3{
   font-family:'Bebas Neue',sans-serif;font-size:28px;
   color:var(--gold);line-height:1;
@@ -717,8 +740,17 @@ header.scrolled{background:rgba(7,9,26,0.95);}
 .gallery-dot{width:6px;height:6px;background:var(--muted);border-radius:50%;cursor:pointer;transition:.3s;border:none;padding:0;}
 .gallery-dot.active{width:24px;border-radius:99px;background:var(--gold);}
 
+/* ═══ VIDEO BACKDROP: GALLERY THROUGH DOJANG ═══ */
+.video-range{position:relative;isolation:isolate;}
+.video-range-background{position:fixed;top:0;left:0;right:0;height:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;}
+.video-range-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;}
+.video-range-overlay{position:absolute;inset:0;background:rgba(7,9,26,.78);}
+.video-range>section,.video-range>.gallery-cta-wrap{position:relative;z-index:1;}
+.video-range .gallery,.video-range .programs,.video-range .news,.video-range .find-us{background:transparent;}
+.video-range .program-card,.video-range .news-card{background:rgba(7,9,26,.72);backdrop-filter:blur(8px);}
+.video-range .program-card:hover{background:rgba(30,15,31,.84);}
+
 /* ═══ PROGRAMS ═══ */
-.programs{background:var(--navy);}
 .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;}
 .program-card{
   background:var(--glass);border:1px solid var(--glass-border);
@@ -806,21 +838,6 @@ header.scrolled{background:rgba(7,9,26,0.95);}
 .news-card a{text-decoration:none;color:inherit;display:block;}
 .news-card h3{font-size:15px;margin-bottom:12px;color:var(--white);line-height:1.55;}
 .news-card span{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:6px;}
-
-/* ═══ OLYMPIC JOURNEY ═══ */
-.olympic{background:var(--navy);}
-.timeline{margin-top:50px;display:flex;flex-direction:column;gap:0;}
-.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:30px;align-items:start;padding:32px 0;border-bottom:1px solid var(--glass-border);transition:.4s;}
-.timeline-item:last-child{border-bottom:none;}
-.timeline-item:hover{padding-left:16px;}
-.timeline-num{
-  width:60px;height:60px;background:var(--glass);border:1px solid var(--glass-border);
-  border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);flex-shrink:0;transition:.4s;
-}
-.timeline-item:hover .timeline-num{background:var(--red);border-color:var(--red);color:white;}
-.timeline-content h3{font-size:18px;margin-bottom:8px;color:var(--white);}
-.timeline-content p{font-size:14px;line-height:1.7;}
 
 /* ═══ AFFILIATIONS ═══ */
 .affiliations{background:var(--navy2);}
@@ -925,7 +942,8 @@ header.scrolled{background:rgba(7,9,26,0.95);}
 /* ═══ FOOTER ═══ */
 footer{background:var(--navy);border-top:1px solid var(--glass-border);padding:60px 7% 40px;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:50px;}
-.footer-brand h2{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:14px;}
+.footer-brand h2{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:14px;}
+.footer-brand h2 img{width:40px;height:40px;object-fit:contain;border-radius:50%;}
 .footer-brand p{font-size:14px;color:var(--muted);max-width:280px;line-height:1.7;}
 .footer-socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
 .footer-social{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--glass);border:1px solid var(--glass-border);color:var(--muted);text-decoration:none;transition:.3s;font-size:16px;}
@@ -1000,24 +1018,11 @@ footer{background:var(--navy);border-top:1px solid var(--glass-border);padding:6
 .cp-info h4{font-size:13px;font-weight:700;letter-spacing:.5px;font-family:'Poppins',sans-serif;color:#fff;}
 .cp-info span{font-size:10px;color:var(--cb-gold);letter-spacing:1px;font-family:'Orbitron',monospace;}
 .cp-actions{display:flex;gap:8px;align-items:center;}
-.cp-lang-btn{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.05);border:1px solid var(--cb-border);border-radius:6px;padding:5px 10px;font-size:10px;font-weight:600;color:var(--cb-text);cursor:pointer;transition:.25s;font-family:'Poppins',sans-serif;}
-.cp-lang-btn:hover{border-color:var(--cb-gold);color:var(--cb-gold);}
 .cp-close{width:28px;height:28px;background:rgba(255,255,255,0.05);border:1px solid var(--cb-border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--cb-text);font-size:12px;transition:.25s;padding:0;}
 .cp-close:hover{background:var(--cb-red);color:#fff;border-color:var(--cb-red);}
 .cp-messages{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;background:var(--cb-bg);scroll-behavior:smooth;}
 .cp-messages::-webkit-scrollbar{width:3px;}
 .cp-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.07);border-radius:99px;}
-.lang-select-screen{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0;animation:msgIn .4s ease;}
-.ls-emoji{font-size:38px;animation:kick 2.5s ease-in-out infinite;}
-@keyframes kick{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(8deg) translateY(-3px);}}
-.ls-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;text-align:center;}
-.ls-sub{font-size:12px;color:var(--cb-text);text-align:center;line-height:1.6;max-width:270px;}
-.ls-options{display:flex;gap:12px;width:100%;}
-.ls-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;background:var(--cb-card);border:1px solid var(--cb-border);border-radius:12px;cursor:pointer;transition:.3s;}
-.ls-opt:hover{border-color:var(--cb-gold);transform:translateY(-4px);box-shadow:0 10px 30px rgba(240,180,41,0.08);}
-.ls-opt .lsflag{font-size:28px;}
-.ls-opt .lsname{font-size:13px;font-weight:700;letter-spacing:1px;}
-.ls-opt .lsdesc{font-size:10px;color:var(--cb-text);}
 .cp-chips{display:flex;flex-wrap:wrap;gap:6px;animation:msgIn .4s ease;}
 .cp-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;background:var(--cb-card);border:1px solid var(--cb-border);border-radius:8px;font-size:11px;font-weight:500;color:var(--cb-text);cursor:pointer;transition:.22s;font-family:'Poppins',sans-serif;white-space:nowrap;}
 .cp-chip:hover{background:rgba(200,16,46,.12);border-color:var(--cb-red);color:#fff;}
@@ -1041,7 +1046,6 @@ footer{background:var(--navy);border-top:1px solid var(--glass-border);padding:6
 .tdot:nth-child(2){animation-delay:.2s;}
 .tdot:nth-child(3){animation-delay:.4s;}
 @keyframes tdot{0%,100%{opacity:.3;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
-.lang-note{background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.15);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--cb-gold);text-align:center;animation:msgIn .4s ease;font-family:'Poppins',sans-serif;}
 .cp-footer{background:#04090f;border-top:1px solid var(--cb-border);padding:10px 12px;flex-shrink:0;}
 .cp-input-row{display:flex;align-items:center;gap:8px;background:var(--cb-card);border:1px solid var(--cb-border);border-radius:10px;padding:7px 7px 7px 14px;transition:.3s;}
 .cp-input-row:focus-within{border-color:rgba(200,16,46,.4);box-shadow:0 0 0 3px rgba(200,16,46,.06);}
@@ -1077,7 +1081,6 @@ footer{background:var(--navy);border-top:1px solid var(--glass-border);padding:6
 body.lightbox-open,body.chat-open{overflow:hidden;}
 
 img,video,iframe{max-width:100%;}
-.hero video{max-width:none;}
 
 /* ═══ MOBILE ═══ */
 @media(max-width:992px){
@@ -1092,7 +1095,6 @@ img,video,iframe{max-width:100%;}
   .program-grid{grid-template-columns:1fr 1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
   .hero-stats{display:none;}
-  .timeline-item{grid-template-columns:60px 1fr;}
   .president-photo-col .coach-image,
   .president-photo-col .coach-image img,
   .photo-fallback{max-width:340px;}
@@ -1100,12 +1102,15 @@ img,video,iframe{max-width:100%;}
   .social-info h4{font-size:18px;}
   .affil-grid{grid-template-columns:repeat(3,1fr);gap:16px;}
 }
-@media(max-width:768px){
+@media(max-width:1024px){
+  .navbar{padding:14px 5%;gap:12px;}
   .nav-links{position:fixed;top:0;right:-100%;width:min(280px,86vw);height:100dvh;background:var(--navy2);flex-direction:column;padding:80px 30px 30px;transition:.4s;z-index:9000;gap:0;border-left:1px solid var(--glass-border);overflow-y:auto;}
   .nav-links a{padding:16px 0;border-bottom:1px solid var(--glass-border);font-size:15px;min-height:44px;display:flex;align-items:center;}
   .nav-links.active{right:0;}
   .mobile-toggle{display:block;min-width:44px;min-height:44px;}
   .nav-cta{display:none;}
+}
+@media(max-width:768px){
   .program-grid{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr;gap:28px;}
   .footer-col{display:block;}
@@ -1177,10 +1182,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#programs">Programs</a>
     <a href="#coach">Coach</a>
-    <a href="#president">President</a>
     <a href="gallery.html">Gallery</a>
+    <a href="#programs">Programs</a>
     <a href="videos.html">Videos</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -1191,9 +1195,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <video autoplay muted loop playsinline preload="metadata" poster="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782554065/ashish_b_belt_zq9jmr.jpg" aria-hidden="true">
-    <source src="https://res.cloudinary.com/dl4pvlmzt/video/upload/v1766046064/download_dxaewa.mp4" type="video/mp4">
-  </video>
+  <div class="hero-image" aria-hidden="true"></div>
   <div class="hero-overlay"></div>
   <div class="hero-scan"></div>
   <div class="hero-content">
@@ -1206,11 +1208,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
     </div>
   </div>
   <div class="hero-stats">
-    <a class="hero-stat-pill hero-stat-link" href="videos.html?category=competition#videoGrid" aria-label="500 plus championship medals. View competition highlights">
-      <div><h3>500+</h3><p>Championship medals · View highlights ↗</p></div>
-    </a>
-    <div class="hero-stat-pill"><div><h3>Kyorugi</h3><p>Sparring &amp; competition skills</p></div></div>
-    <div class="hero-stat-pill"><div><h3>Poomsae</h3><p>Forms, balance &amp; technique</p></div></div>
+    <div class="hero-stat-pill"><div><h3>500+</h3><p>Championship medals</p></div></div>
+    <div class="hero-stat-pill"><div><h3>25+</h3><p>Years serving Deoria</p></div></div>
   </div>
   <div class="hero-scroll">
     <span>Scroll</span>
@@ -1311,9 +1310,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
     <div class="reveal-right">
       <div class="section-title">
         <div class="section-label"><i class="fas fa-circle-dot"></i> Our Story</div>
-        <h2>About the <span>Association</span></h2>
+        <h2>About Deoria <span>Taekwondo</span></h2>
         <div class="red-line"></div>
-        <p>Deoria Taekwondo Association trains athletes in Modern-style Taekwondo with focus on discipline, fitness, confidence and mental strength.</p>
+        <p>For more than 25 years, Deoria Taekwondo Association has trained athletes in Modern-style Taekwondo, building discipline, fitness, confidence and mental strength.</p>
       </div>
       <p style="margin-bottom:16px;">Our association operates with the vision of creating strong, respectful and high-performing martial artists capable of competing at district, state, national and international levels.</p>
       <div class="about-points">
@@ -1323,38 +1322,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
         <div class="about-point"><i class="fas fa-check"></i><span>Flexibility & Fitness conditioning</span></div>
         <div class="about-point"><i class="fas fa-check"></i><span>Competition Training & mental toughness</span></div>
       </div>
-      <a href="#contact" class="btn" style="margin-top:10px;"><i class="fas fa-arrow-right"></i> Join Association</a>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- PROGRAMS -->
-<section class="programs reveal" id="programs">
-<div class="container">
-  <div class="section-title">
-    <div class="section-label"><i class="fas fa-dumbbell"></i> What We Offer</div>
-    <h2>Training <span>Programs</span></h2>
-    <div class="red-line"></div>
-  </div>
-  <div class="program-grid">
-    <div class="program-card" data-program="kyorugi" role="button" tabindex="0" aria-label="Learn about Kyorugi sparring">
-      <div class="prog-icon"><i class="fas fa-fist-raised"></i></div>
-      <h3>Kyorugi Sparring</h3>
-      <p>Olympic style sparring with modern competition techniques, footwork, and counter-attack strategies.</p>
-      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
-    </div>
-    <div class="program-card" data-program="poomsae" role="button" tabindex="0" aria-label="Learn about Poomsae forms">
-      <div class="prog-icon"><i class="fas fa-fire"></i></div>
-      <h3>Poomsae Forms</h3>
-      <p>Traditional forms for precision, balance and discipline — from Taeguek to Koryo and beyond.</p>
-      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
-    </div>
-    <div class="program-card" data-program="selfdefense" role="button" tabindex="0" aria-label="Learn about self-defense training">
-      <div class="prog-icon"><i class="fas fa-shield-halved"></i></div>
-      <h3>Self Defense</h3>
-      <p>Practical self-defense techniques for real-world situations — build confidence and situational awareness.</p>
-      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
+      <a href="#contact" class="btn" style="margin-top:10px;"><i class="fas fa-arrow-right"></i> Join</a>
     </div>
   </div>
 </div>
@@ -1437,6 +1405,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
 </div>
 </section>
 
+<div class="video-range" id="training-video-range">
+<div class="video-range-background" aria-hidden="true">
+  <video class="video-range-video" muted loop playsinline preload="none" poster="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782554065/ashish_b_belt_zq9jmr.jpg" tabindex="-1">
+    <source src="https://res.cloudinary.com/dl4pvlmzt/video/upload/v1766046064/download_dxaewa.mp4" type="video/mp4">
+  </video>
+  <div class="video-range-overlay"></div>
+</div>
+
 <!-- 3D GALLERY -->
 <section class="gallery reveal" id="gallery">
   <div class="section-head">
@@ -1469,6 +1445,37 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   <span class="gallery-cta-tag">Training · Events · Competition</span>
 </div>
 
+<!-- PROGRAMS -->
+<section class="programs reveal" id="programs">
+<div class="container">
+  <div class="section-title">
+    <div class="section-label"><i class="fas fa-dumbbell"></i> What We Offer</div>
+    <h2>Training <span>Programs</span></h2>
+    <div class="red-line"></div>
+  </div>
+  <div class="program-grid">
+    <div class="program-card" data-program="kyorugi" role="button" tabindex="0" aria-label="Learn about Kyorugi sparring">
+      <div class="prog-icon"><i class="fas fa-fist-raised"></i></div>
+      <h3>Kyorugi Sparring</h3>
+      <p>Olympic style sparring with modern competition techniques, footwork, and counter-attack strategies.</p>
+      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="program-card" data-program="poomsae" role="button" tabindex="0" aria-label="Learn about Poomsae forms">
+      <div class="prog-icon"><i class="fas fa-fire"></i></div>
+      <h3>Poomsae Forms</h3>
+      <p>Traditional forms for precision, balance and discipline — from Taeguek to Koryo and beyond.</p>
+      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="program-card" data-program="selfdefense" role="button" tabindex="0" aria-label="Learn about self-defense training">
+      <div class="prog-icon"><i class="fas fa-shield-halved"></i></div>
+      <h3>Self Defense</h3>
+      <p>Practical self-defense techniques for real-world situations — build confidence and situational awareness.</p>
+      <div class="prog-arrow">Learn More <i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <!-- NEWS -->
 <section class="news reveal" id="news">
 <div class="container">
@@ -1494,39 +1501,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
 </div>
 </section>
 
-<!-- OLYMPIC JOURNEY -->
-<section class="olympic reveal">
-<div class="container">
-  <div class="section-title">
-    <div class="section-label"><i class="fas fa-trophy"></i> Path to Glory</div>
-    <h2>The Championship <span>Journey</span></h2>
-    <div class="red-line"></div>
-  </div>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-num">01</div>
-      <div class="timeline-content"><h3>District Championships</h3><p>Begin competing in local and district level competitions. Build your foundation, timing, and match experience against peers.</p></div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-num">02</div>
-      <div class="timeline-content"><h3>State Championships</h3><p>Selected athletes advance to state competitions, testing skills against top talents from across Uttar Pradesh.</p></div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-num">03</div>
-      <div class="timeline-content"><h3>National Championships</h3><p>Compete in SGFI, CBSE Nationals and Federation events — representing Deoria on the national stage.</p></div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-num">04</div>
-      <div class="timeline-content"><h3>International Events</h3><p>Earn world ranking points through WT sanctioned competitions and continental tournaments.</p></div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-num">05</div>
-      <div class="timeline-content"><h3>Olympic Qualification</h3><p>Represent India in Olympic qualification tournaments and aim for the ultimate dream — the Olympic Games.</p></div>
-    </div>
-  </div>
-</div>
-</section>
-
 <!-- ═══ FIND US / MAP ═══ -->
 <section class="find-us reveal" id="find-us">
 <div class="container">
@@ -1548,6 +1522,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   </div>
 </div>
 </section>
+</div>
 
 <!-- ═══ TAEKWONDO WEBSITES ═══ -->
 <section class="affiliations reveal" id="taekwondo-websites">
@@ -1639,7 +1614,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <h2>🥋 Deoria Taekwondo</h2>
+      <h2><img src="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png" width="40" height="40" alt="" aria-hidden="true"> Deoria Taekwondo</h2>
       <div class="red-line" style="margin-top:0;"></div>
       <p>Developing confident martial artists through disciplined training, fitness, and respect in Deoria.</p>
       <div class="footer-socials">
@@ -1655,7 +1630,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
       <a href="#about">About</a>
       <a href="#programs">Programs</a>
       <a href="#coach">Our Coach</a>
-      <a href="#president">President</a>
       <a href="gallery.html">Gallery</a>
       <a href="videos.html">Videos</a>
       <a href="#contact">Contact</a>
@@ -1665,13 +1639,11 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
       <a href="#programs">Kyorugi Sparring</a>
       <a href="#programs">Poomsae Forms</a>
       <a href="#programs">Self Defense</a>
-      <a href="#contact">Belt Grading</a>
-      <a href="#contact">Competition Prep</a>
     </div>
   </div>
   <div class="footer-bottom">
     <p>© 2026 Deoria Taekwondo Association. All rights reserved.</p>
-    <p style="color:var(--red);">🥋 Train · Compete · Champion</p>
+    <p style="color:var(--red);">Train · Compete · Excel</p>
   </div>
 </footer>
 
@@ -1697,15 +1669,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
     <div class="cp-avatar">🥋<div class="cp-online"></div></div>
     <div class="cp-info"><h4>COACH AI</h4><span>DEORIA TAEKWONDO</span></div>
     <div class="cp-actions">
-      <button class="cp-lang-btn" id="cpLangBtn">🇮🇳 Hinglish <i class="fas fa-sync-alt" style="font-size:8px;margin-left:2px;"></i></button>
       <button type="button" class="cp-close" id="cpClose" aria-label="Close chat"><i class="fas fa-times"></i></button>
     </div>
   </div>
   <div class="cp-messages" id="cpMessages" aria-live="polite" aria-relevant="additions text"></div>
   <div class="cp-footer">
     <div class="cp-input-row">
-      <textarea id="cbInput" placeholder="Ask your TKD coach..." aria-label="Message Coach AI" maxlength="2000" rows="1" disabled></textarea>
-      <button class="cb-send" id="cbSend" type="button" aria-label="Send message" disabled><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+      <textarea id="cbInput" placeholder="Ask Coach AI in any language..." aria-label="Message Coach AI" maxlength="2000" rows="1"></textarea>
+      <button class="cb-send" id="cbSend" type="button" aria-label="Send message"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
     </div>
     <p class="cp-hint">AI may be wrong. Messages go to an AI provider; don’t share personal details. Consult a clinician about injuries.</p>
   </div>

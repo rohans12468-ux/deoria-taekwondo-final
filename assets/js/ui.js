@@ -5,8 +5,49 @@
 
 /* ---------- 1. CUSTOM CURSOR (optional — only if markup exists) ---------- */
 const motionPreference = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-const heroVideo = document.querySelector('.hero video');
-if (motionPreference?.matches && heroVideo) heroVideo.pause();
+const videoRange = document.getElementById('training-video-range');
+const rangeBackground = videoRange?.querySelector('.video-range-background');
+const rangeVideo = document.querySelector('.video-range-video');
+let rangeUpdateFrame = 0;
+
+const updateVideoRange = () => {
+  rangeUpdateFrame = 0;
+  if (!videoRange || !rangeBackground) return;
+
+  const rangeRect = videoRange.getBoundingClientRect();
+  const visibleTop = Math.max(0, rangeRect.top);
+  const visibleBottom = Math.min(window.innerHeight, rangeRect.bottom);
+  const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+
+  if (!visibleHeight) {
+    rangeBackground.style.opacity = '0';
+    if (rangeVideo && !rangeVideo.paused) rangeVideo.pause();
+    return;
+  }
+
+  rangeBackground.style.top = `${visibleTop}px`;
+  rangeBackground.style.height = `${visibleHeight}px`;
+  rangeBackground.style.opacity = '1';
+
+  if (motionPreference?.matches) {
+    rangeVideo?.pause();
+  } else if (rangeVideo?.paused) {
+    rangeVideo.play().catch(() => {});
+  }
+};
+
+const scheduleVideoRangeUpdate = () => {
+  if (!rangeUpdateFrame) rangeUpdateFrame = requestAnimationFrame(updateVideoRange);
+};
+
+if (videoRange && rangeBackground) {
+  window.addEventListener('scroll', scheduleVideoRangeUpdate, { passive: true });
+  window.addEventListener('resize', scheduleVideoRangeUpdate);
+  window.addEventListener('load', scheduleVideoRangeUpdate, { once: true });
+  motionPreference?.addEventListener('change', scheduleVideoRangeUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleVideoRangeUpdate).observe(videoRange);
+  updateVideoRange();
+}
 
 const cursorDot = document.getElementById('cursorDot');
 const cursorRing = document.getElementById('cursorRing');

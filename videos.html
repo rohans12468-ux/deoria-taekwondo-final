@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Videos | Deoria Taekwondo Association</title>
 <meta name="description" content="Watch training sessions, competition highlights and videos from Deoria Taekwondo Association."/>
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782634605/a56c0ac4-a6a0-4b51-a197-9ccc21ee9bd9_ptiuvb.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
@@ -112,7 +113,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   <div class="section-label"><i class="fab fa-youtube"></i> &nbsp; Video Gallery</div>
   <h1>Our <span>Videos</span></h1>
   <div class="red-line"></div>
-  <p>Training sessions, championship highlights, belt ceremonies and more — straight from the dojang.</p>
+  <p>Training footage, match studies and competition highlights from Deoria.</p>
 </section>
 
 <!-- CATEGORY TABS -->
@@ -120,8 +121,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   <button type="button" class="vtab active" data-cat="all" aria-pressed="true"><i class="fas fa-th" aria-hidden="true"></i> All Videos</button>
   <button type="button" class="vtab" data-cat="training" aria-pressed="false"><i class="fas fa-fist-raised" aria-hidden="true"></i> Training</button>
   <button type="button" class="vtab" data-cat="competition" aria-pressed="false"><i class="fas fa-trophy" aria-hidden="true"></i> Competitions</button>
-  <button type="button" class="vtab" data-cat="ceremony" aria-pressed="false"><i class="fas fa-medal" aria-hidden="true"></i> Ceremonies</button>
-  <button type="button" class="vtab" data-cat="camp" aria-pressed="false"><i class="fas fa-campground" aria-hidden="true"></i> Camps</button>
 </div>
 
 <!-- VIDEO GRID -->
@@ -145,44 +144,44 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;}
   2. Copy the 11-character video ID from the URL:
      youtube.com/watch?v=  →  THIS_PART  ←
   3. Add a new object to the VIDEOS array below.
-  4. Set "cat" to one of: training | competition | ceremony | camp
+  4. Set "cat" to: training | competition
   ════════════════════════════════════════════════════════
 */
 const VIDEOS = [
   {
     id: 'https://youtu.be/hJRttnp64LA?si=mP0pK6YLSkBQ-15Q',
-    title: 'Kyorugi Sparring Session — Advanced Training',
-    desc:  'High-intensity sparring drill with footwork and counter-attack combinations.',
+    title: 'Match Study: Yang Hui Chan vs John Kent',
+    desc:  'International Kyorugi match footage published by Perfect Imperfection.',
     cat:   'training'
   },
   {
     id: 'https://youtu.be/I0KGWROTB_Y?si=VehugEEzZIzoyze5',
-    title: 'District Championship 2024 — Highlight Reel',
-    desc:  'Best moments from our athletes competing at the district level.',
+    title: 'Satyam vs Shivam — Junior 55 kg Bout',
+    desc:  'Junior 55 kg taekwondo bout featuring Satyam and Shivam in Deoria.',
     cat:   'competition'
   },
   {
     id: 'https://youtu.be/h6mc1cjHSnk?si=00mK_ESJ25CoQS4t',
-    title: 'Junior Belt Ceremony',
-    desc:  'Students celebrating their progress and new belt promotions.',
-    cat:   'ceremony'
+    title: 'District Taekwondo Championship — Senior Division',
+    desc:  'Senior division championship bout in Deoria. Original video: Martial Artist Vivek.',
+    cat:   'competition'
   },
   {
     id: 'https://youtu.be/DVtMGnXgbfA?si=adixSd-HHAQqkkNJ',
-    title: 'Summer Training Camp 2024',
-    desc:  'Highlights from our intensive 10-day summer camp at the stadium.',
-    cat:   'camp'
+    title: 'Abhishek Kumar vs Nikhil — PSS Bout',
+    desc:  'Taekwondo match footage from Deoria Stadium.',
+    cat:   'competition'
   },
   {
     id: 'https://youtu.be/DRdV5KFvjRE?si=pZWeXrroyNBRVqoj',
-    title: 'Kyorugi — Senior Batch',
-    desc:  'Athletes practicing Kyorugi with precision and focus.',
-    cat:   'training'
+    title: 'TFI State Championship 2025–26 — Abhishek Kumar, Senior 58 kg',
+    desc:  'Senior 58 kg taekwondo bout between Deoria and Lucknow.',
+    cat:   'competition'
   },
   {
     id: 'https://youtu.be/iW4FQYlTPWo?si=VoBtbyI0jMocIwQy',
-    title: 'State Championship 2023 — Gold Medal Bout',
-    desc:  'Watch our student claim gold at the UP State Taekwondo Championship.',
+    title: 'TFI State Championship 2025–26 — Abhishek Kumar vs Naveen',
+    desc:  'Senior 58 kg bout at the TFI State Championship.',
     cat:   'competition'
   },
 ];
@@ -197,13 +196,11 @@ function youtubeId(raw) {
 
 const CATEGORY_LABELS = {
   training:    'Training',
-  competition: 'Competition',
-  ceremony:    'Ceremony',
-  camp:        'Camp'
+  competition: 'Competition'
 };
 
 const requestedCategory = new URLSearchParams(window.location.search).get('category');
-let activeFilter = ['training', 'competition', 'ceremony', 'camp'].includes(requestedCategory) ? requestedCategory : 'all';
+let activeFilter = ['training', 'competition'].includes(requestedCategory) ? requestedCategory : 'all';
 const grid = document.getElementById('videoGrid');
 
 function syncCategoryTabs() {

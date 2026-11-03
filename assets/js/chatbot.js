@@ -18,10 +18,10 @@
 // Address of our own secure backend function (see README.md for setup)
 const CHAT_API_URL = "/.netlify/functions/chat";
 
-let cbLang = null;      // 'hinglish' or 'english'
 let cbHistory = [];     // the back-and-forth conversation, sent each time for context
 let cbBusy = false;     // true while waiting for a reply (stops double-sends)
 let panelOpen = false;
+let chatStarted = false;
 
 const fab = document.getElementById('chatFab');
 const panel = document.getElementById('chatPanel');
@@ -50,83 +50,30 @@ function togglePanel(open) {
   } else {
     document.body.classList.remove('chat-open');
   }
-  if (open && !cbLang) renderLangSelect();
-}
-
-/* ---------- LANGUAGE SWITCH BUTTON (top right of chat panel) ---------- */
-document.getElementById('cpLangBtn').addEventListener('click', () => {
-  if (!cbLang) return;
-  cbLang = cbLang === 'hinglish' ? 'english' : 'hinglish';
-  updateLangBtn();
-  const note = document.createElement('div');
-  note.className = 'lang-note';
-  note.textContent = cbLang === 'hinglish' ? '🇮🇳 Ab main Hinglish mein baat karunga!' : '🇬🇧 Switched to English!';
-  msgs.appendChild(note);
-  scrollMsgs();
-});
-
-function updateLangBtn() {
-  document.getElementById('cpLangBtn').innerHTML = cbLang === 'hinglish'
-    ? '🇮🇳 Hinglish <i class="fas fa-sync-alt" style="font-size:8px;margin-left:2px;"></i>'
-    : '🇬🇧 English <i class="fas fa-sync-alt" style="font-size:8px;margin-left:2px;"></i>';
+  if (open) startChat();
 }
 
 /* ---------- Quick-reply suggestion chips ---------- */
-const CHIPS = {
-  hinglish: ['🍎 Diet plan batao', '⚡ Kick improve karo', '🏅 Belt grading', '🩹 Injury prevention', '🌍 Olympic qualification', '💪 Training routine'],
-  english: ['🍎 Athlete diet plan', '⚡ Improve my kicks', '🏅 Belt grading tips', '🩹 Injury prevention', '🌍 Olympic qualification', '💪 Training schedule']
-};
+const CHIPS = ['🍎 Athlete diet plan', '⚡ Improve my kicks', '🏅 Belt grading tips', '🩹 Injury prevention', '🌍 Olympic qualification', '💪 Training schedule'];
 
 function getTime() {
   return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 }
 
-/* ---------- First screen: choose a language ---------- */
-function renderLangSelect() {
-  msgs.innerHTML = '';
-  const screen = document.createElement('div');
-  screen.className = 'lang-select-screen';
-  screen.innerHTML = `
-    <div class="ls-emoji">🥋</div>
-    <div class="ls-title">WELCOME TO COACH AI</div>
-    <div class="ls-sub">Your personal Taekwondo & sports guide. Choose your language:</div>
-    <div class="ls-options">
-      <button type="button" class="ls-opt" id="pickHinglish"><span class="lsflag">🇮🇳</span><span class="lsname">Hinglish</span><span class="lsdesc">Hindi + English</span></button>
-      <button type="button" class="ls-opt" id="pickEnglish"><span class="lsflag">🇬🇧</span><span class="lsname">English</span><span class="lsdesc">Full English</span></button>
-    </div>`;
-  msgs.appendChild(screen);
-  document.getElementById('pickHinglish').focus();
- document.getElementById('pickHinglish').onclick = (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  startChat('hinglish');
-};
-
-document.getElementById('pickEnglish').onclick = (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  startChat('english');
-};
-}
-
-function startChat(lang) {
- 
-  panel.classList.add('open');
-  panelOpen = true;
-
-  cbLang = lang;
-  cbHistory = [];
-  
-  updateLangBtn();
+/* ---------- Open directly into chat ---------- */
+function startChat() {
   cbInput.disabled = false;
   cbSend.disabled = false;
-  cbInput.focus();
+  if (chatStarted) {
+    cbInput.focus();
+    return;
+  }
+
+  chatStarted = true;
   msgs.innerHTML = '';
-  const welcome = lang === 'hinglish'
-    ? `<strong>Namaste, Champion!</strong> 🥋 Main hoon <strong>Coach AI</strong> — Deoria Taekwondo Association ka virtual assistant.<br><br>Technique, rules, training aur general fitness ke baare mein poocho. Chot ya personal medical advice ke liye qualified clinician se baat karo.`
-    : `<strong>Welcome!</strong> 🥋 I'm <strong>Coach AI</strong>, the virtual assistant for Deoria Taekwondo Association.<br><br>Ask about technique, rules, training and general fitness. For injuries or personal medical advice, speak with a qualified clinician.`;
-  appendBotMsg(welcome);
+  appendBotMsg(`<strong>Hi! I'm Coach AI.</strong> 🥋 Ask me about Taekwondo, training, rules, or fitness. Write in any language and I’ll reply in the language you use.`);
   renderChips();
+  cbInput.focus();
 }
 
 function appendBotMsg(html) {
@@ -147,7 +94,7 @@ function renderChips() {
   const row = document.createElement('div');
   row.className = 'cp-chips';
   row.id = 'cpChips';
-  CHIPS[cbLang].forEach((label) => {
+  CHIPS.forEach((label) => {
     const chip = document.createElement('button');
     chip.className = 'cp-chip';
     chip.textContent = label;
@@ -203,7 +150,6 @@ async function askCoachAI(userMsg) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      lang: cbLang,        // tells the backend which language/system-prompt to use
       history: cbHistory   // full conversation so far, for context
     })
   });
@@ -221,7 +167,7 @@ async function askCoachAI(userMsg) {
 
 async function handleSend(forcedText) {
   const text = (forcedText || cbInput.value).trim();
-  if (!text || cbBusy || !cbLang) return;
+  if (!text || cbBusy) return;
 
   cbInput.value = '';
   cbInput.style.height = 'auto';

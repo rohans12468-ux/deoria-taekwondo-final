@@ -17,17 +17,14 @@ const Association_INFO =
   "Deoria Taekwondo Association (Ravindra Kishor Shahi Sports Stadium, Deoria, UP) " +
   "coached by Mr. Girish Singh — International Athlete, National Referee, 4th DAN Black Belt.";
 
-// Builds the AI's personality/instructions, in the visitor's chosen language.
-function buildSystemPrompt(lang) {
-  if (lang === 'hinglish') {
-    return `Tu ek expert Taekwondo coach AI hai "Coach AI" — ${Association_INFO} ka official virtual assistant. ` +
-      `SIRF Taekwondo, sports fitness, diet, injury, belt grading, rules aur events ke baare mein jawab de. ` +
-      `Chot ka diagnosis ya treatment, return-to-training clearance, weight-cutting, supplements ya personalized diet advice mat dena. ` +
-      `Chot par training rokne, parent/guardian ko batane aur qualified doctor/physio se salah lene ko kehna; emergency symptoms par turant emergency care lene ko kehna. ` +
-      `Personal details mat maangna. Off-topic pe bol: "Main sirf Taekwondo aur sports coach hoon 🥋" ` +
-      `Hinglish mein casual aur motivating tone mein, concise aur practical jawab de.`;
-  }
+// Builds the AI's personality and language-matching instructions.
+function buildSystemPrompt() {
   return `You are "Coach AI" — expert Taekwondo & sports coach for ${Association_INFO}. ` +
+    `Reply in the language used by the user's latest message. If they explicitly request a different reply language, follow that request. ` +
+    `Support any language the user writes in, not only English, Hindi, or Hinglish. ` +
+    `For Hindi, mirror the user's script: use Devanagari for Devanagari input and Romanized Hindi/Hinglish for Latin-script input. ` +
+    `For mixed-language messages, respond in the dominant language and match the user's style. If the latest message is too short to identify a language, continue in the conversation's language. ` +
+    `Do not announce that you detected a language. ` +
     `ONLY answer about Taekwondo, sports fitness, athlete nutrition, injury prevention, belt grading, rules, competitions. ` +
     `Do not diagnose or treat injuries, clear anyone to return to training, or give personalized diet, supplement, or weight-cutting advice. ` +
     `For injuries, advise stopping the activity, telling a parent/guardian when appropriate, and consulting a qualified clinician; direct urgent symptoms to emergency care. ` +
@@ -35,12 +32,12 @@ function buildSystemPrompt(lang) {
 }
 
 
-async function askGroq(lang, history) {
+async function askGroq(history) {
 
   const messages = [
     {
       role: "system",
-      content: buildSystemPrompt(lang)
+      content: buildSystemPrompt()
     }
   ];
 
@@ -76,12 +73,12 @@ async function askGroq(lang, history) {
   return data.choices[0].message.content;
 }
 //ask OpenRouter is a function that sends a chat request to the OpenRouter API. It constructs a message history based on the provided language and conversation history, then makes a POST request to the OpenRouter endpoint. If the request is successful, it returns the generated response content; otherwise, it throws an error indicating that the OpenRouter request failed.
-async function askOpenRouter(lang, history) {
+async function askOpenRouter(history) {
 
     const messages = [
         {
             role: "system",
-            content: buildSystemPrompt(lang)
+            content: buildSystemPrompt()
         }
     ];
 
@@ -143,7 +140,7 @@ exports.handler = async (event) => {
       return { statusCode: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'Invalid request.' }) };
     }
 
-    const { lang, history } = payload || {};
+    const { history } = payload || {};
     if (!Array.isArray(history) || history.length === 0) {
       return { statusCode: 400, headers: jsonHeaders, body: JSON.stringify({ error: 'No message provided.' }) };
     }
@@ -174,8 +171,6 @@ exports.handler = async (event) => {
       return { statusCode: 503, headers: jsonHeaders, body: JSON.stringify({ error: 'Coach AI is temporarily unavailable. Please try again later.' }) };
     }
 
-    const safeLang = lang === 'hinglish' ? 'hinglish' : 'english';
-
     async function tryGemini() {
       if (!geminiKey) throw new Error('No Gemini key');
       const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
@@ -183,7 +178,7 @@ exports.handler = async (event) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: buildSystemPrompt(safeLang) }] },
+          system_instruction: { parts: [{ text: buildSystemPrompt() }] },
           contents: history,
           generationConfig: { temperature: 0.75, maxOutputTokens: 600, topP: 0.9 }
         })
@@ -204,7 +199,7 @@ exports.handler = async (event) => {
       console.log('Gemini provider unavailable or request failed');
       try {
         if (!groqKey) throw new Error('Groq is not configured');
-        const groqReply = await askGroq(safeLang, history);
+        const groqReply = await askGroq(history);
         return {
           statusCode: 200,
           headers: jsonHeaders,
@@ -214,7 +209,7 @@ exports.handler = async (event) => {
         console.log('Groq provider unavailable or request failed');
         try {
           if (!openrouterKey) throw new Error('OpenRouter is not configured');
-          const openRouterReply = await askOpenRouter(safeLang, history);
+          const openRouterReply = await askOpenRouter(history);
           return {
             statusCode: 200,
             headers: jsonHeaders,
