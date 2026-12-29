@@ -187,7 +187,7 @@ export function Ticker({ onToggleMenu, onProgram, onCloseProgram, program }) {
     </>
   );
 }
-export function About({ onToggleMenu, onProgram, onCloseProgram, program }) {
+export function About({ onToggleMenu, onProgram, onCloseProgram, program, slides = aboutSlides }) {
   return (
     <>
       <section className={"about reveal"} id={"about"}>
@@ -201,7 +201,7 @@ export function About({ onToggleMenu, onProgram, onCloseProgram, program }) {
               {"\n      "}
               <div className={"about-img-frame"}></div>
               {"\n\n      "}
-              <AboutSlideshow slides={aboutSlides} />
+              <AboutSlideshow slides={slides} />
               {"\n\n      "}
               {"\n      "}
               <div className={"about-img-badge"}>

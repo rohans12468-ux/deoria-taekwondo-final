@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase.js";
 import { images as galleryImages } from "./generated/gallery.jsx";
 import { images as poomsaeImages } from "./generated/poomsae.jsx";
 import { images as otherImages } from "./generated/other.jsx";
+import { aboutSlides as defaultAboutSlides } from "./generated/index.jsx";
 import { AdminStudents } from "./admin-students.jsx";
 import "./admin.css";
 
@@ -19,7 +20,9 @@ function Admin() {
   const [error, setError] = useState("");
   const [photos, setPhotos] = useState([]);
   const [hero, setHero] = useState(null);
+  const [aboutPhotoSlides, setAboutPhotoSlides] = useState(defaultAboutSlides);
   const [category, setCategory] = useState("gallery");
+  const [aboutSlot, setAboutSlot] = useState("0");
   const [title, setTitle] = useState("");
   const [caption, setCaption] = useState("");
   const [file, setFile] = useState(null);
@@ -44,8 +47,14 @@ function Admin() {
       }
       setIsAdmin(true);
       await loadPhotos();
-      const { data: setting } = await supabase.from("site_settings").select("value").eq("key", "home_hero_image").maybeSingle();
-      if (alive) setHero(setting?.value || null);
+      const [heroResult, aboutResult] = await Promise.all([
+        supabase.from("site_settings").select("value").eq("key", "home_hero_image").maybeSingle(),
+        supabase.from("site_settings").select("value").eq("key", "about_slides").maybeSingle(),
+      ]);
+      if (alive) {
+        setHero(heroResult.data?.value || null);
+        if (Array.isArray(aboutResult.data?.value) && aboutResult.data.value.length) setAboutPhotoSlides(aboutResult.data.value);
+      }
     }
     loadAdminData();
     return () => { alive = false; };
@@ -79,6 +88,7 @@ function Admin() {
   async function upload(event) {
     event.preventDefault();
     if (!file || !session?.access_token) return;
+    const uploadForm = event.currentTarget;
     setBusy(true); setError(""); setNotice("");
     try {
       if (!file.type.startsWith("image/") || file.size > 12 * 1024 * 1024) {
@@ -107,6 +117,18 @@ function Admin() {
         if (saveError) throw saveError;
         setHero(value);
         setNotice("Homepage main photo updated.");
+      } else if (category === "about") {
+        const slot = Number(aboutSlot);
+        const current = aboutPhotoSlides[slot] || {};
+        const label = title.trim() || current.label || `About photo ${slot + 1}`;
+        const nextSlides = aboutPhotoSlides.map((slide, index) => index === slot ? {
+          ...slide, src: asset.secure_url, public_id: asset.public_id,
+          alt: label, label, sub: caption.trim() || current.sub || "Deoria Taekwondo",
+        } : slide);
+        const { error: saveError } = await supabase.from("site_settings").upsert({ key: "about_slides", value: nextSlides }, { onConflict: "key" });
+        if (saveError) throw saveError;
+        setAboutPhotoSlides(nextSlides);
+        setNotice(`About slideshow photo ${slot + 1} updated.`);
       } else {
         const { error: saveError } = await supabase.from("site_photos").insert({
           category, image_url: asset.secure_url, cloudinary_public_id: asset.public_id,
@@ -117,7 +139,7 @@ function Admin() {
         setNotice("Photo uploaded and added to the website.");
       }
       setFile(null); setTitle(""); setCaption("");
-      event.currentTarget.reset();
+      uploadForm.reset();
     } catch (uploadError) {
       setError(uploadError.message || "Upload failed. Please try again.");
     } finally {
@@ -215,12 +237,17 @@ function Admin() {
             <span className="preview-tag">LIVE HERO</span>
           </div>
         </section>
+        <section className="admin-panel">
+          <div className="admin-panel-head"><div><span className="admin-eyebrow">ABOUT DEORIA</span><h2>Homepage slideshow photos</h2><p>These five photos rotate in the About Deoria section. Choose a slide in the upload form below to replace its photo.</p></div></div>
+          <div className="about-admin-slides">{aboutPhotoSlides.map((slide, index) => <article className="about-admin-slide" key={`${index}-${slide.src}`}><img src={slide.src} alt={slide.alt || slide.label || `About slide ${index + 1}`} /><div><strong>Slide {String(index + 1).padStart(2, "0")}</strong><span>{slide.label || "About Deoria"}</span></div></article>)}</div>
+        </section>
         <section className="admin-panel upload-panel">
           <div className="admin-panel-head"><div><span className="admin-eyebrow">ADD CONTENT</span><h2>Upload a photo</h2><p>Choose where it should appear and add a title or caption.</p></div></div>
           <form className="upload-form" onSubmit={upload}>
-            <label>Show this photo in<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="gallery">Photos gallery</option><option value="poomsae">Poomsae event</option><option value="other">Other photos</option><option value="home">Homepage main cover</option></select></label>
+            <label>Show this photo in<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="gallery">Photos gallery</option><option value="poomsae">Poomsae event</option><option value="other">Other photos</option><option value="home">Homepage main cover</option><option value="about">About slideshow</option></select></label>
+            {category === "about" && <label>Replace slide<select value={aboutSlot} onChange={(event) => setAboutSlot(event.target.value)}>{aboutPhotoSlides.map((slide, index) => <option key={index} value={index}>Slide {index + 1} — {slide.label || "About Deoria"}</option>)}</select></label>}
             <label>Photo title<input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="For example: District championship 2026" /></label>
-            {category !== "home" && <label>Caption (optional)<input value={caption} onChange={(event) => setCaption(event.target.value)} placeholder="A short description" /></label>}
+            {category !== "home" && <label>{category === "about" ? "Slideshow subtitle" : "Caption (optional)"}<input value={caption} onChange={(event) => setCaption(event.target.value)} placeholder={category === "about" ? "For example: State Championships" : "A short description"} /></label>}
             <label className="file-field">Image file<input type="file" accept="image/*" onChange={(event) => setFile(event.target.files?.[0] || null)} required /><span>JPG, PNG or WebP · up to 12 MB</span></label>
             <div className="upload-actions"><span>{file ? file.name : "Select an image to continue"}</span><button className="admin-primary" disabled={busy || !file}>{busy ? "Working…" : category === "home" ? "Update homepage photo" : "Upload photo"}</button></div>
           </form>

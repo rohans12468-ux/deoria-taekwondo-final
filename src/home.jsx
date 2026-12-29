@@ -20,20 +20,21 @@ import { supabase } from "./lib/supabase.js";
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false),
     [program, setProgram] = useState(null),
-    [heroImage, setHeroImage] = useState(null);
+    [heroImage, setHeroImage] = useState(null),
+    [aboutPhotoSlides, setAboutPhotoSlides] = useState(aboutSlides);
   const trigger = useRef(null);
   usePageEffects();
   useEffect(() => {
     if (!supabase) return;
     let alive = true;
-    supabase
-      .from("site_settings")
-      .select("value")
-      .eq("key", "home_hero_image")
-      .maybeSingle()
-      .then(({ data }) => {
-        if (alive && data?.value?.url) setHeroImage(data.value.url);
-      });
+    Promise.all([
+      supabase.from("site_settings").select("value").eq("key", "home_hero_image").maybeSingle(),
+      supabase.from("site_settings").select("value").eq("key", "about_slides").maybeSingle(),
+    ]).then(([heroResult, aboutResult]) => {
+      if (!alive) return;
+      if (heroResult.data?.value?.url) setHeroImage(heroResult.data.value.url);
+      if (Array.isArray(aboutResult.data?.value) && aboutResult.data.value.length) setAboutPhotoSlides(aboutResult.data.value);
+    });
     return () => {
       alive = false;
     };
@@ -82,7 +83,7 @@ function Home() {
       />
       <Hero heroImage={heroImage} />
       <Ticker />
-      <About />
+      <About slides={aboutPhotoSlides} />
       <ProgramModal program={program} onClose={closeProgram} />
       <Coach />
       <President />

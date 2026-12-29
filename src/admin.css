@@ -28,6 +28,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-panel-head h2 { font: 34px/1 "Bebas Neue", sans-serif; letter-spacing: 1px; margin: 7px 0 7px; }
 .admin-panel-head p { max-width: 700px; }
 .hero-preview { min-height: 220px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(100deg, rgba(7,9,26,.94), rgba(7,9,26,.35)), url("https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782658645/WhatsApp_Image_2026-06-28_at_3.48.51_PM_1_rqkigp.jpg") center 38%/cover; display: flex; align-items: end; justify-content: space-between; padding: 18px; color: #d3dbea; font-size: 13px; }
+.about-admin-slides { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.about-admin-slide { min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:#0b1024; }
+.about-admin-slide img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#111836; }
+.about-admin-slide div { display:grid; gap:3px; padding:9px 10px; }
+.about-admin-slide strong { color:#f0b429; font:700 9px Orbitron,monospace; letter-spacing:1px; }
+.about-admin-slide span { overflow:hidden; color:#c7d2e4; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
 .preview-tag { color: #f0b429; font: 700 9px Orbitron, monospace; letter-spacing: 1.5px; padding: 7px 10px; border: 1px solid rgba(240,180,41,.4); border-radius: 30px; background: rgba(7,9,26,.7); }
 .upload-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .upload-form label, .admin-auth-card label { display: grid; gap: 8px; color: #c4cfe0; font-size: 12px; font-weight: 600; }
@@ -111,6 +117,7 @@ button:disabled { opacity: .55; cursor: wait; }
   .upload-form { grid-template-columns: 1fr; }
   .upload-actions { align-items: stretch; flex-direction: column; }
   .hero-preview { min-height: 175px; }
+  .about-admin-slides { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .import-head > button { width: 100%; }
   .student-admin-layout { grid-template-columns:1fr; }
   .student-roster { padding:0 0 12px; border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }

@@ -59,7 +59,10 @@ function StudentPortal() {
     try {
       const result = mode === "login"
         ? await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password })
-        : await supabase.auth.signUp({ email: email.trim().toLowerCase(), password });
+        : await supabase.auth.signUp({
+          email: email.trim().toLowerCase(), password,
+          options: { emailRedirectTo: "https://deoria-taekwondo.netlify.app/student.html" },
+        });
       if (result.error) throw result.error;
       if (mode === "signup" && !result.data.session) setMessage("Check your email for a confirmation link. Then return here and sign in.");
       if (mode === "signup" && result.data.session) setMessage("Account created. If your association profile is already added, your dashboard will load shortly.");

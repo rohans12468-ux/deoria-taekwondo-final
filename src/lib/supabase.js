@@ -123,8 +123,10 @@ export const supabase = url && publishableKey ? {
       saveSession(next);
       return { data: { session: next, user: next.user }, error: null };
     },
-    async signUp({ email, password }) {
-      const next = await authRequest("signup", { method: "POST", body: JSON.stringify({ email, password }) });
+    async signUp({ email, password, options = {} }) {
+      const redirectTo = options.emailRedirectTo;
+      const path = redirectTo ? `signup?redirect_to=${encodeURIComponent(redirectTo)}` : "signup";
+      const next = await authRequest(path, { method: "POST", body: JSON.stringify({ email, password }) });
       if (next.access_token) {
         next.expires_at = next.expires_at || Math.floor(Date.now() / 1000) + (next.expires_in || 3600);
         saveSession(next);

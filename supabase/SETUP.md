@@ -6,6 +6,8 @@ In the Supabase dashboard for **Deoria TKD Web**, open **SQL Editor**, choose a 
 
 For student profiles, attendance, belt history and performance tables, run `supabase/student-portal.sql` as a second query after `schema.sql`.
 
+For admin-managed photos in the homepage's **About Deoria** slideshow, run `supabase/about-slideshow.sql`. This lets the public homepage read the saved slide list; the admin can replace any of the five slides from the upload form.
+
 ## 2. Create the first admin login
 
 In Supabase open **Authentication → Users → Add user** and create the association admin with the email and password they will use at `/admin.html`. Then run this SQL in SQL Editor, replacing the email:
