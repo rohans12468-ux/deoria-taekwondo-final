@@ -1,0 +1,121 @@
+:root {
+  font-family: Poppins, sans-serif;
+  color: #f0f4ff;
+  background: #07091a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #07091a; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; }
+.admin-shell { min-height: 100vh; background: radial-gradient(ellipse at 80% -10%, rgba(200,16,46,.16), transparent 44%), #07091a; }
+.admin-topbar { height: 76px; padding: 0 6vw; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(7,9,26,.86); }
+.admin-brand { color: #f0f4ff; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; font-family: "Bebas Neue", sans-serif; font-size: 25px; letter-spacing: 1px; }
+.admin-brand > span:first-child { font-size: 30px; }
+.admin-brand small { color: #f0b429; font: 700 9px Orbitron, monospace; letter-spacing: 2px; margin-left: 8px; }
+.admin-user { display: flex; gap: 14px; align-items: center; color: #9aa9c4; font-size: 13px; }
+.admin-content { width: min(1160px, 90vw); margin: 54px auto 80px; }
+.admin-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+.admin-eyebrow { display: inline-block; color: #f0b429; font: 700 10px Orbitron, monospace; letter-spacing: 2px; }
+.admin-heading h1, .admin-auth-card h1 { font: 64px/.95 "Bebas Neue", sans-serif; letter-spacing: 2px; margin: 12px 0 10px; }
+.admin-heading p, .admin-panel-head p, .admin-auth-card > p { color: #9aa9c4; margin: 0; font-size: 14px; line-height: 1.7; }
+.admin-panel { padding: 28px; margin: 18px 0; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.035); box-shadow: 0 18px 52px rgba(0,0,0,.2); }
+.admin-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 22px; }
+.admin-panel-head h2 { font: 34px/1 "Bebas Neue", sans-serif; letter-spacing: 1px; margin: 7px 0 7px; }
+.admin-panel-head p { max-width: 700px; }
+.hero-preview { min-height: 220px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(100deg, rgba(7,9,26,.94), rgba(7,9,26,.35)), url("https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782658645/WhatsApp_Image_2026-06-28_at_3.48.51_PM_1_rqkigp.jpg") center 38%/cover; display: flex; align-items: end; justify-content: space-between; padding: 18px; color: #d3dbea; font-size: 13px; }
+.preview-tag { color: #f0b429; font: 700 9px Orbitron, monospace; letter-spacing: 1.5px; padding: 7px 10px; border: 1px solid rgba(240,180,41,.4); border-radius: 30px; background: rgba(7,9,26,.7); }
+.upload-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.upload-form label, .admin-auth-card label { display: grid; gap: 8px; color: #c4cfe0; font-size: 12px; font-weight: 600; }
+.upload-form input, .upload-form select, .photo-card-fields input, .admin-auth-card input { width: 100%; min-height: 44px; padding: 10px 12px; color: #f0f4ff; background: #0b1024; border: 1px solid rgba(255,255,255,.14); border-radius: 7px; }
+.upload-form select { cursor: pointer; }
+.file-field input { padding: 8px; }
+.file-field span { color: #7485a4; font-size: 11px; font-weight: 400; }
+.upload-actions { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 3px; color: #8290aa; font-size: 12px; }
+.admin-primary, .admin-secondary, .admin-mini { min-height: 42px; border-radius: 7px; padding: 0 17px; cursor: pointer; font-weight: 600; transition: .2s ease; }
+.admin-primary { color: white; background: #c8102e; border: 1px solid #c8102e; }
+.admin-primary:hover:not(:disabled) { background: #e11637; box-shadow: 0 9px 24px rgba(200,16,46,.25); }
+.admin-secondary { color: #f0b429; background: transparent; border: 1px solid rgba(240,180,41,.45); }
+.admin-secondary:hover:not(:disabled) { color: #10101a; background: #f0b429; }
+.admin-mini { min-height: 32px; padding: 0 10px; color: #d3dbea; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 11px; }
+.admin-mini:hover:not(:disabled) { border-color: #f0b429; color: #f0b429; }
+.admin-mini.danger { color: #ff8e9f; }
+button:disabled { opacity: .55; cursor: wait; }
+.link-button { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; white-space: nowrap; }
+.import-head { margin: 0; }
+.count-pill { vertical-align: middle; display: inline-grid; place-items: center; width: 27px; height: 27px; margin-left: 7px; border-radius: 50%; background: rgba(240,180,41,.12); color: #f0b429; font: 600 12px Poppins, sans-serif; }
+.photo-group { padding-top: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
+.photo-group h3 { margin: 0 0 14px; font: 25px "Bebas Neue", sans-serif; letter-spacing: 1px; }
+.photo-group h3 span { color: #8090ad; font: 12px Poppins, sans-serif; margin-left: 6px; }
+.admin-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.admin-photo-card { overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; background: #0b1024; }
+.admin-photo-card.is-hidden { opacity: .58; }
+.admin-photo-card > img { display: block; width: 100%; height: 150px; object-fit: cover; background: #111836; }
+.photo-card-fields { padding: 10px; display: grid; gap: 8px; }
+.photo-card-fields input { min-height: 35px; font-size: 11px; }
+.photo-card-actions { display: flex; gap: 6px; }
+.empty-library { color: #8190aa; font-size: 13px; }
+.admin-footer-note { color: #71809e; text-align: center; font-size: 11px; padding-top: 14px; }
+.admin-alert { margin: 16px 0; padding: 12px 15px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+.admin-alert.error { color: #ffb9c3; background: rgba(200,16,46,.13); border: 1px solid rgba(200,16,46,.3); }
+.admin-alert.success { color: #b5f1ce; background: rgba(33,160,92,.12); border: 1px solid rgba(33,160,92,.3); }
+.admin-auth { display: grid; place-items: center; padding: 30px 18px; position: relative; }
+.admin-back { position: absolute; top: 26px; left: 6vw; color: #c3cee0; text-decoration: none; font-size: 13px; }
+.admin-auth-card { width: min(440px, 100%); padding: 36px; border: 1px solid rgba(255,255,255,.11); border-radius: 14px; background: rgba(12,16,40,.88); box-shadow: 0 25px 80px rgba(0,0,0,.35); }
+.admin-mark { font-size: 38px; margin-bottom: 17px; }
+.admin-auth-card h1 { font-size: 54px; }
+.admin-auth-card form { margin: 24px 0 18px; display: grid; gap: 15px; }
+.admin-auth-card .admin-primary { width: 100%; margin-top: 4px; }
+.admin-auth-card small { color: #7485a4; font-size: 11px; line-height: 1.65; }
+.student-admin-layout { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 22px; }
+.student-roster { padding-right: 14px; border-right: 1px solid rgba(255,255,255,.08); }
+.roster-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom: 12px; color:#cdd7e7; font-size:12px; }
+.roster-item { width:100%; text-align:left; display:grid; gap:3px; padding:10px; margin:3px 0; border:1px solid transparent; border-radius:7px; color:#dce4f0; background:transparent; cursor:pointer; }
+.roster-item:hover,.roster-item.active { background:rgba(240,180,41,.08); border-color:rgba(240,180,41,.3); }
+.roster-item small { color:#8594af; font-size:10px; }
+.student-editor { min-width:0; }
+.student-profile-form { display:grid; gap:12px; padding:16px; border:1px solid rgba(255,255,255,.09); border-radius:9px; background:rgba(7,9,26,.35); }
+.student-profile-form h3,.student-record-tools>h3 { color:#f0f4ff; font:26px "Bebas Neue",sans-serif; letter-spacing:.7px; margin:0 0 3px; }
+.student-profile-form label,.record-form label { display:grid; gap:6px; color:#bdc9dd; font-size:11px; font-weight:600; }
+.student-profile-form input,.record-form input,.record-form select { width:100%; min-width:0; min-height:38px; padding:8px 10px; border-radius:6px; border:1px solid rgba(255,255,255,.13); color:#edf2fc; background:#0b1024; }
+.student-fields-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.student-profile-form .student-active-check { align-self:end; display:flex; align-items:center; min-height:38px; }
+.student-active-check input { width:17px; min-height:17px; margin:0 8px 0 0; }
+.student-record-tools { margin-top:25px; }
+.record-entry-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.record-form { display:grid; gap:9px; align-content:start; padding:13px; border:1px solid rgba(255,255,255,.09); border-radius:8px; background:rgba(7,9,26,.3); }
+.record-form h4,.record-list h4 { margin:0 0 3px; color:#f0b429; font:19px "Bebas Neue",sans-serif; letter-spacing:.5px; }
+.record-form button { justify-self:start; margin-top:3px; }
+.record-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
+.record-list { min-width:0; padding:12px; border-radius:8px; background:rgba(255,255,255,.035); }
+.record-list-row { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-top:1px solid rgba(255,255,255,.07); }
+.record-list-row div { min-width:0; display:grid; gap:4px; }
+.record-list-row strong { color:#dbe4f3; font-size:10px; overflow-wrap:anywhere; }
+.record-list-row small { color:#8290aa; font-size:9px; line-height:1.5; overflow-wrap:anywhere; }
+.record-list-row button { align-self:start; color:#ff9cac; border:0; background:transparent; font-size:20px; line-height:1; cursor:pointer; }
+
+@media (max-width: 700px) {
+  .admin-topbar { height: 66px; padding: 0 5vw; }
+  .admin-brand { font-size: 21px; }
+  .admin-user { gap: 8px; }
+  .admin-user > span { display: none; }
+  .admin-content { width: 92vw; margin-top: 34px; }
+  .admin-heading { align-items: start; flex-direction: column; }
+  .admin-heading h1 { font-size: 54px; }
+  .admin-panel { padding: 19px; }
+  .admin-panel-head { align-items: start; flex-direction: column; }
+  .upload-form { grid-template-columns: 1fr; }
+  .upload-actions { align-items: stretch; flex-direction: column; }
+  .hero-preview { min-height: 175px; }
+  .import-head > button { width: 100%; }
+  .student-admin-layout { grid-template-columns:1fr; }
+  .student-roster { padding:0 0 12px; border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }
+  .student-roster .roster-item { display:inline-grid; width:calc(50% - 5px); vertical-align:top; }
+  .record-entry-grid,.record-summary-grid { grid-template-columns:1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

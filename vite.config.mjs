@@ -20,7 +20,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: Object.fromEntries(
-        ["index", "gallery", "poomsae", "other", "videos"].map((page) => [
+        ["index", "gallery", "poomsae", "other", "videos", "admin", "student"].map((page) => [
           page,
           resolve(process.cwd(), page + ".html"),
         ]),

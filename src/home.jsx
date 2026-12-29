@@ -15,12 +15,29 @@ import {
 } from "./generated/index.jsx";
 import { ProgramModal, ScrollTop, usePageEffects } from "./components.jsx";
 import { Chat } from "./chat.jsx";
+import { supabase } from "./lib/supabase.js";
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false),
-    [program, setProgram] = useState(null);
+    [program, setProgram] = useState(null),
+    [heroImage, setHeroImage] = useState(null);
   const trigger = useRef(null);
   usePageEffects();
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "home_hero_image")
+      .maybeSingle()
+      .then(({ data }) => {
+        if (alive && data?.value?.url) setHeroImage(data.value.url);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const closeProgram = useCallback(() => {
     setProgram(null);
     requestAnimationFrame(() => trigger.current?.focus());
@@ -63,7 +80,7 @@ function Home() {
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((v) => !v)}
       />
-      <Hero />
+      <Hero heroImage={heroImage} />
       <Ticker />
       <About />
       <ProgramModal program={program} onClose={closeProgram} />

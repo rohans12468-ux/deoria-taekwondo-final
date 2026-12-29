@@ -71,12 +71,12 @@ export function SiteHeader({ onToggleMenu, menuOpen }) {
     </>
   );
 }
-export function Hero({ onToggleMenu, onProgram, onCloseProgram, program }) {
+export function Hero({ onToggleMenu, onProgram, onCloseProgram, program, heroImage }) {
   return (
     <>
       <section className={"hero"} id={"home"}>
         {"\n  "}
-        <div className={"hero-image"} aria-hidden={"true"}></div>
+        <div className={"hero-image"} aria-hidden={"true"} style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined}></div>
         {"\n  "}
         <div className={"hero-overlay"}></div>
         {"\n  "}

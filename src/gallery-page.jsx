@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ScrollTop } from "./components.jsx";
+import { supabase } from "./lib/supabase.js";
 
 export function GalleryGrid({ images, onOpen }) {
   return (
@@ -206,10 +207,28 @@ export function GalleryViewer({ images, index, onChange, onClose }) {
     </div>
   );
 }
-export function mountGallery(Markup, images) {
+export function mountGallery(Markup, defaultImages, category) {
   function GalleryPage() {
-    const [index, setIndex] = useState(null),
+    const [images, setImages] = useState(defaultImages),
+      [index, setIndex] = useState(null),
       trigger = useRef(null);
+    useEffect(() => {
+      if (!supabase) return;
+      let alive = true;
+      supabase
+        .from("site_photos")
+        .select("image_url")
+        .eq("category", category)
+        .eq("is_published", true)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: false })
+        .then(({ data, error }) => {
+          if (alive && !error && data?.length) setImages(data.map((row) => row.image_url));
+        });
+      return () => {
+        alive = false;
+      };
+    }, []);
     const close = React.useCallback(() => {
       setIndex(null);
       requestAnimationFrame(() => trigger.current?.focus());
