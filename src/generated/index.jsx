@@ -46,6 +46,14 @@ export function SiteHeader({ onToggleMenu, menuOpen }) {
             <a href={"videos.html"}>{"Videos"}</a>
             {"\n    "}
             <a href={"#contact"}>{"Contact"}</a>
+            <details className={"nav-account"}>
+              <summary>Login <i className={"fas fa-chevron-down"} aria-hidden="true" /></summary>
+              <div className={"nav-account-menu"}>
+                <a href={"admin.html"}>Admin login</a>
+                <a href={"student.html"}>Student login</a>
+                <a href={"student.html?mode=signup"}>New student · Sign up</a>
+              </div>
+            </details>
             {"\n  "}
           </nav>
           {"\n  "}

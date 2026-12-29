@@ -9,7 +9,7 @@ function StudentPortal() {
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(() => new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "login");
   const [profile, setProfile] = useState(null);
   const [attendance, setAttendance] = useState([]);
   const [belts, setBelts] = useState([]);

@@ -61,9 +61,14 @@ function Admin() {
     event.preventDefault();
     if (!supabase) return;
     setBusy(true); setError("");
-    const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (authError) setError(authError.message);
-    setBusy(false);
+    try {
+      const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (authError) setError(authError.message);
+    } catch (authError) {
+      setError(authError.message || "Could not sign in. Check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function logout() {

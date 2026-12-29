@@ -7,8 +7,5 @@
   publish = "dist"
   functions = "netlify/functions"
 
-# Makes sure direct calls to /.netlify/functions/* work correctly
-[[redirects]]
-  from = "/.netlify/functions/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
+# Netlify serves functions directly at /.netlify/functions/<function-name>.
+# No redirect is needed for function routes.

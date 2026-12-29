@@ -156,6 +156,16 @@ header.scrolled{background:rgba(7,9,26,0.95);}
 }
 .nav-links a:hover{color:var(--white);}
 .nav-links a:hover::after{width:100%;}
+.nav-account{position:relative;flex:0 0 auto;}
+.nav-account summary{list-style:none;cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;display:flex;align-items:center;gap:7px;min-height:36px;}
+.nav-account summary::-webkit-details-marker{display:none;}
+.nav-account summary i{font-size:9px;transition:transform .2s;}
+.nav-account[open] summary i{transform:rotate(180deg);}
+.nav-account summary:hover{color:var(--white);}
+.nav-account-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:190px;padding:7px;background:rgba(11,14,34,.98);border:1px solid var(--glass-border);border-radius:8px;box-shadow:0 16px 42px rgba(0,0,0,.38);display:grid;gap:2px;z-index:10001;}
+.nav-account-menu a{display:block;padding:11px 12px;border-radius:5px;color:var(--muted);font-size:12px;text-decoration:none;white-space:nowrap;}
+.nav-account-menu a::after{display:none;}
+.nav-account-menu a:hover{background:rgba(255,255,255,.07);color:var(--white);}
 .nav-cta{
   background:var(--red);color:white;padding:9px 22px;
   border-radius:4px;font-size:13px;font-weight:600;
@@ -1125,6 +1135,10 @@ img,video,iframe{max-width:100%;}
   .navbar{padding:14px 5%;gap:12px;}
   .nav-links{position:fixed;top:0;right:-100%;width:min(280px,86vw);height:100dvh;background:var(--navy2);flex-direction:column;padding:80px 30px 30px;transition:.4s;z-index:9000;gap:0;border-left:1px solid var(--glass-border);overflow-y:auto;}
   .nav-links a{padding:16px 0;border-bottom:1px solid var(--glass-border);font-size:15px;min-height:44px;display:flex;align-items:center;}
+  .nav-account{width:100%;border-bottom:1px solid var(--glass-border);}
+  .nav-account summary{font-size:15px;min-height:48px;}
+  .nav-account-menu{position:static;min-width:0;padding:0 0 8px;background:transparent;border:0;border-radius:0;box-shadow:none;}
+  .nav-account-menu a{font-size:13px;padding:11px 12px;border:0;min-height:40px;}
   .nav-links.active{right:0;}
   .mobile-toggle{display:block;min-width:44px;min-height:44px;}
   .nav-cta{display:none;}
