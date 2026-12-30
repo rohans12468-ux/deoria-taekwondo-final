@@ -8,6 +8,7 @@ export function VideosMarkup({
   onClose,
   filter,
   onFilter,
+  videos,
 }) {
   return (
     <>
@@ -101,7 +102,7 @@ export function VideosMarkup({
       </div>
       <section className={"videos-section"}>
         {"\n  "}
-        <VideoGrid filter={filter} />
+        <VideoGrid filter={filter} videos={videos} />
         {"\n"}
       </section>
       <footer>

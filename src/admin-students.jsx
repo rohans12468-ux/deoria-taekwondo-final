@@ -6,6 +6,7 @@ const emptyStudent = () => ({ full_name: "", email: "", student_code: "", belt_r
 
 export function AdminStudents() {
   const [students, setStudents] = useState([]);
+  const [signupRequests, setSignupRequests] = useState([]);
   const [student, setStudent] = useState(emptyStudent());
   const [selectedId, setSelectedId] = useState("");
   const [attendance, setAttendance] = useState([]);
@@ -39,13 +40,41 @@ export function AdminStudents() {
   }, [selectedId, students, recordsVersion]);
 
   async function refreshStudents() {
-    const { data, error } = await supabase.from("student_profiles").select("*").order("full_name");
+    const [profilesResult, requestsResult] = await Promise.all([
+      supabase.from("student_profiles").select("*").order("full_name"),
+      supabase.from("student_signup_requests").select("id, full_name, email, created_at").eq("status", "pending").order("created_at", { ascending: false }),
+    ]);
+    if (profilesResult.error) { setProblem(profilesResult.error.message); return; }
+    const rows = profilesResult.data || [];
+    setStudents(rows);
+    const existingEmails = new Set(rows.map((row) => row.email.toLowerCase()));
+    if (requestsResult.error) {
+      setSignupRequests([]);
+      setProblem(`Student profiles loaded, but signup requests could not load. Run supabase/student-approvals.sql in the Supabase SQL Editor. (${requestsResult.error.message})`);
+    } else setSignupRequests((requestsResult.data || []).filter((request) => !existingEmails.has(request.email.toLowerCase())));
+    if (selectedId && !rows.some((row) => row.id === selectedId)) setSelectedId("");
+  }
+
+  async function approveSignup(request) {
+    setBusy(true); setProblem(""); setMessage("");
+    const { error } = await supabase.rpc("approve_student_signup_request", { p_request_id: request.id });
     if (error) setProblem(error.message);
     else {
-      const rows = data || [];
-      setStudents(rows);
-      if (selectedId && !rows.some((row) => row.id === selectedId)) setSelectedId("");
+      setMessage(`${request.full_name} was approved. Their student profile is ready for sign-in.`);
+      await refreshStudents();
     }
+    setBusy(false);
+  }
+
+  async function rejectSignup(request) {
+    setBusy(true); setProblem(""); setMessage("");
+    const { error } = await supabase.from("student_signup_requests").update({ status: "rejected", reviewed_at: new Date().toISOString() }).eq("id", request.id).eq("status", "pending");
+    if (error) setProblem(error.message);
+    else {
+      setMessage(`Registration for ${request.email} was marked for follow-up.`);
+      await refreshStudents();
+    }
+    setBusy(false);
   }
 
   function editStudent(item) {
@@ -64,7 +93,10 @@ export function AdminStudents() {
     else {
       const saved = Array.isArray(result.data) ? result.data[0] : result.data;
       if (saved?.id) setSelectedId(saved.id);
-      setMessage("Student profile saved. The student can register at the student portal using this email.");
+      if (!selectedId) {
+        await supabase.from("student_signup_requests").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("email", row.email).eq("status", "pending");
+      }
+      setMessage("Student profile saved. The student can use this email to access the student portal.");
       await refreshStudents();
     }
     setBusy(false);
@@ -89,9 +121,16 @@ export function AdminStudents() {
   }
 
   return <section className="admin-panel student-admin-panel">
-    <div className="admin-panel-head"><div><span className="admin-eyebrow">STUDENT RECORDS</span><h2>Students, attendance & progress</h2><p>Add each student with the email they will use at the student portal. Then record attendance, belt promotions and coach feedback.</p></div></div>
+    <div className="admin-panel-head"><div><span className="admin-eyebrow">STUDENT RECORDS</span><h2>Students, attendance & progress</h2><p>Review new student registrations or add a student profile directly. Then record attendance, belt promotions and coach feedback.</p></div></div>
     {problem && <div className="admin-alert error">{problem}</div>}
     {message && <div className="admin-alert success">{message}</div>}
+    <section className="student-approval-list" aria-label="Student registration requests">
+      <div className="approval-list-head"><h3>Pending student registrations</h3><span className="count-pill">{signupRequests.length}</span><button className="admin-mini approval-refresh" type="button" disabled={busy} onClick={refreshStudents}>Refresh</button></div>
+      {signupRequests.length ? signupRequests.map((request) => <article className="approval-request" key={request.id}>
+        <div><strong>{request.full_name}</strong><span>{request.email}</span><small>Requested {new Date(request.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</small></div>
+        <div className="approval-actions"><button className="admin-primary" type="button" disabled={busy} onClick={() => approveSignup(request)}>Approve</button><button className="admin-mini danger" type="button" disabled={busy} onClick={() => rejectSignup(request)}>Reject</button></div>
+      </article>) : <p className="empty-library">No new registrations are waiting for approval.</p>}
+    </section>
     <div className="student-admin-layout">
       <aside className="student-roster">
         <div className="roster-head"><strong>Student list</strong><button className="admin-mini" onClick={() => { setSelectedId(""); setStudent(emptyStudent()); }}>+ New</button></div>

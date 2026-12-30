@@ -6,6 +6,10 @@ In the Supabase dashboard for **Deoria TKD Web**, open **SQL Editor**, choose a 
 
 For student profiles, attendance, belt history and performance tables, run `supabase/student-portal.sql` as a second query after `schema.sql`.
 
+For student self-registration and the admin approval queue, run `supabase/student-approvals.sql` after `student-portal.sql`.
+
+For admin-managed YouTube and Instagram videos, run `supabase/video-library.sql` after `schema.sql`. It creates the video table and imports the six videos that are currently hard-coded on the Videos page.
+
 For admin-managed photos in the homepage's **About Deoria** slideshow, run `supabase/about-slideshow.sql`. This lets the public homepage read the saved slide list; the admin can replace any of the five slides from the upload form.
 
 ## 2. Create the first admin login
@@ -37,10 +41,10 @@ Keep `CLOUDINARY_API_SECRET` server-only. Never add it to a `VITE_` variable or 
 
 ## 4. Open the portal
 
-After the new Netlify deploy, visit `/admin.html`, sign in with the admin login from step 2, and use **Import existing photos** once. This copies the current gallery URLs and metadata into Supabase so gallery photos become manageable from the portal. New photos upload to Cloudinary and are listed in Supabase.
+After the new Netlify deploy, visit `/admin.html` and sign in with the admin login from step 2. Use **Import existing photos** once to copy the current gallery URLs and metadata into Supabase. New photos upload to Cloudinary and are listed in Supabase. Use **Manage videos** to add, edit, hide, or remove YouTube and public Instagram links. Instagram must allow embedding; the Videos page also keeps an **Open on Instagram** link as a fallback.
 
 The **Homepage main cover** upload changes the hero background photo at the top of `index.html`.
 
-In **Students, attendance & progress**, add a student profile using the email they will register with at `/student.html`. Students can create their own login from that page; RLS only returns the profile and records whose email matches their signed-in email. Add attendance, belt promotions and coach feedback from the admin portal.
+Students can register at `/student.html` with their name, email and password. They must confirm their email and wait for an admin to approve their request. In **Students, attendance & progress**, review the **Pending student registrations** list and approve or reject each request. Approval creates the student profile; it never exposes or stores the student's password. Admins can still add a student profile directly from this section. RLS only returns each student profile and records to the matching signed-in email. Add attendance, belt promotions and coach feedback from the admin portal.
 
 The local `.env.local` contains only the public project URL and publishable key. For local uploads, run through Netlify Dev after supplying the same server environment values; regular `npm run dev` serves the React UI but not Netlify Functions.

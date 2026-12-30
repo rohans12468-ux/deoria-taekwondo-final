@@ -28,12 +28,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-panel-head h2 { font: 34px/1 "Bebas Neue", sans-serif; letter-spacing: 1px; margin: 7px 0 7px; }
 .admin-panel-head p { max-width: 700px; }
 .hero-preview { min-height: 220px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(100deg, rgba(7,9,26,.94), rgba(7,9,26,.35)), url("https://res.cloudinary.com/dl4pvlmzt/image/upload/v1782658645/WhatsApp_Image_2026-06-28_at_3.48.51_PM_1_rqkigp.jpg") center 38%/cover; display: flex; align-items: end; justify-content: space-between; padding: 18px; color: #d3dbea; font-size: 13px; }
-.about-admin-slides { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.about-admin-slides { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
 .about-admin-slide { min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:#0b1024; }
-.about-admin-slide img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#111836; }
+.about-slide-summary { display:grid; grid-template-columns:64px minmax(0,1fr) 18px; align-items:center; gap:10px; width:100%; min-height:76px; padding:7px 10px; color:#f0f4ff; text-align:left; background:transparent; border:0; cursor:pointer; }
+.about-slide-summary > img { display:block; width:64px; height:58px; border-radius:6px; object-fit:cover; background:#111836; }
+.about-slide-summary > span { display:grid; gap:5px; min-width:0; overflow:hidden; text-overflow:clip; white-space:normal; }
+.about-slide-summary strong { color:#f0b429; font:700 9px Orbitron,monospace; letter-spacing:1px; }
+.about-slide-summary small { overflow:hidden; color:#c7d2e4; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.about-slide-summary > i { color:#8290aa; font-size:11px; }
+.about-slide-summary:hover { background:rgba(255,255,255,.035); }
+.about-slide-edit-fields .about-slide-large-preview { display:block; width:100%; max-height:190px; aspect-ratio:16/9; object-fit:cover; border-radius:7px; }
 .about-admin-slide div { display:grid; gap:3px; padding:9px 10px; }
 .about-admin-slide strong { color:#f0b429; font:700 9px Orbitron,monospace; letter-spacing:1px; }
 .about-admin-slide span { overflow:hidden; color:#c7d2e4; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.about-admin-slide .about-slide-edit-fields { display:grid; gap:9px; padding:10px; }
+.about-slide-edit-fields label { display:grid; gap:4px; color:#8290aa; font-size:10px; }
+.about-slide-edit-fields input { min-width:0; width:100%; min-height:36px; padding:7px 9px; color:#f0f4ff; background:#070b1b; border:1px solid rgba(255,255,255,.14); border-radius:6px; font-size:11px; }
+.about-slide-edit-actions { display:flex!important; flex-direction:row; gap:7px!important; padding:0!important; }
 .preview-tag { color: #f0b429; font: 700 9px Orbitron, monospace; letter-spacing: 1.5px; padding: 7px 10px; border: 1px solid rgba(240,180,41,.4); border-radius: 30px; background: rgba(7,9,26,.7); }
 .upload-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .upload-form label, .admin-auth-card label { display: grid; gap: 8px; color: #c4cfe0; font-size: 12px; font-weight: 600; }
@@ -54,9 +65,12 @@ button:disabled { opacity: .55; cursor: wait; }
 .link-button { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; white-space: nowrap; }
 .import-head { margin: 0; }
 .count-pill { vertical-align: middle; display: inline-grid; place-items: center; width: 27px; height: 27px; margin-left: 7px; border-radius: 50%; background: rgba(240,180,41,.12); color: #f0b429; font: 600 12px Poppins, sans-serif; }
-.photo-group { padding-top: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
-.photo-group h3 { margin: 0 0 14px; font: 25px "Bebas Neue", sans-serif; letter-spacing: 1px; }
-.photo-group h3 span { color: #8090ad; font: 12px Poppins, sans-serif; margin-left: 6px; }
+.photo-group { padding-top: 12px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+.photo-group-toggle { width:100%; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 2px; border:0; color:#f0f4ff; background:transparent; text-align:left; cursor:pointer; font:25px "Bebas Neue",sans-serif; letter-spacing:1px; }
+.photo-group-toggle:hover { color:#f0b429; }
+.photo-group-toggle small { color:#8090ad; font:12px Poppins,sans-serif; margin-left:7px; }
+.photo-group-toggle i { color:#f0b429; font-size:13px; }
+.photo-group-content { padding:8px 0 4px; }
 .admin-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .admin-photo-card { overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; background: #0b1024; }
 .admin-photo-card.is-hidden { opacity: .58; }
@@ -117,7 +131,7 @@ button:disabled { opacity: .55; cursor: wait; }
   .upload-form { grid-template-columns: 1fr; }
   .upload-actions { align-items: stretch; flex-direction: column; }
   .hero-preview { min-height: 175px; }
-  .about-admin-slides { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .about-admin-slides { grid-template-columns:1fr; }
   .import-head > button { width: 100%; }
   .student-admin-layout { grid-template-columns:1fr; }
   .student-roster { padding:0 0 12px; border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }
@@ -126,3 +140,53 @@ button:disabled { opacity: .55; cursor: wait; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+@media (hover: none), (pointer: coarse) {
+  button, a, select { touch-action: manipulation; }
+  button:active:not(:disabled), a:active { filter: brightness(1.12); }
+  .admin-primary, .admin-secondary, .admin-mini { min-height: 44px; }
+  .photo-card-actions { gap: 8px; }
+  .photo-card-actions .admin-mini { min-width: 44px; }
+  .record-list-row button { min-width: 44px; min-height: 44px; }
+}
+
+.student-approval-list { margin: 0 0 22px; padding: 16px; border: 1px solid rgba(240,180,41,.22); border-radius: 10px; background: rgba(240,180,41,.035); }
+.approval-list-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.approval-refresh { margin-left:auto; }
+.approval-list-head h3 { margin:0; color:#f0f4ff; font:24px "Bebas Neue",sans-serif; letter-spacing:.6px; }
+.approval-request { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid rgba(255,255,255,.08); }
+.approval-request > div:first-child { display:grid; gap:3px; min-width:0; }
+.approval-request strong { color:#f0f4ff; font-size:13px; }
+.approval-request span { color:#aab8d0; font-size:12px; overflow-wrap:anywhere; }
+.approval-request small { color:#7787a5; font-size:10px; }
+.approval-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+@media (max-width: 560px) {
+  .student-approval-list { padding:13px; }
+  .approval-request { align-items:stretch; flex-direction:column; gap:10px; }
+  .approval-actions { width:100%; }
+  .approval-actions button { flex:1; }
+}
+
+.video-admin-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:22px; }
+.video-admin-form label { display:grid; gap:7px; color:#c4cfe0; font-size:12px; font-weight:600; }
+.video-admin-form input,.video-admin-form select,.admin-video-fields input,.admin-video-fields select { width:100%; min-width:0; min-height:42px; padding:9px 11px; color:#f0f4ff; background:#0b1024; border:1px solid rgba(255,255,255,.14); border-radius:7px; }
+.video-admin-form small { color:#8290aa; font-size:10px; font-weight:400; }
+.video-url-field,.video-description-field,.video-form-actions { grid-column:1/-1; }
+.video-form-actions { display:flex; justify-content:flex-end; }
+.admin-video-list { display:grid; gap:10px; }
+.admin-video-card { min-width:0; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:#0b1024; }
+.admin-video-card.is-hidden { opacity:.62; }
+.admin-video-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.admin-video-card-head a { color:#aab8d0; font-size:10px; text-decoration:none; }
+.admin-video-card-head a:hover { color:#f0b429; }
+.video-platform-tag { display:inline-flex; align-items:center; gap:5px; color:#cbd6e8; font-size:10px; }
+.video-platform-tag.youtube i { color:#ff5267; }
+.video-platform-tag.instagram i { color:#e580a8; }
+.admin-video-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.admin-video-fields input,.admin-video-fields select { min-height:38px; font-size:11px; }
+.admin-video-actions { display:flex; gap:7px; margin-top:9px; }
+@media (max-width: 700px) {
+  .video-admin-form,.admin-video-fields { grid-template-columns:1fr; }
+  .video-url-field,.video-description-field,.video-form-actions { grid-column:auto; }
+  .video-form-actions .admin-primary { width:100%; }
+}

@@ -57,7 +57,7 @@ export function SiteHeader({ onToggleMenu, menuOpen }) {
             {"\n  "}
           </nav>
           {"\n  "}
-          <a href={"#contact"} className={"nav-cta"}>
+          <a href={"student.html?mode=signup"} className={"nav-cta"}>
             {"Join Now"}
           </a>
           {"\n  "}
@@ -129,7 +129,7 @@ export function Hero({ onToggleMenu, onProgram, onCloseProgram, program, heroIma
           {"\n    "}
           <div className={"hero-btns"}>
             {"\n      "}
-            <a href={"#contact"} className={"btn"}>
+            <a href={"student.html?mode=signup"} className={"btn"}>
               <i className={"fas fa-fist-raised"}></i>
               {" Begin Your Journey"}
             </a>
@@ -245,43 +245,23 @@ export function About({ onToggleMenu, onProgram, onCloseProgram, program, slides
                 }
               </p>
               {"\n      "}
-              <div className={"about-points"}>
-                {"\n        "}
-                <div className={"about-point"}>
-                  <i className={"fas fa-check"}></i>
-                  <span>
-                    {"Sparring (Kyorugi) — Olympic competition format"}
-                  </span>
+              <div className={"about-facts"} aria-label={"Association at a glance"}>
+                <div className={"about-fact"}>
+                  <strong>{"25+ years"}</strong>
+                  <span>{"Training athletes in Deoria"}</span>
                 </div>
-                {"\n        "}
-                <div className={"about-point"}>
-                  <i className={"fas fa-check"}></i>
-                  <span>
-                    {"Poomsae Forms — precision, balance & discipline"}
-                  </span>
+                <div className={"about-fact"}>
+                  <strong>{"Our base"}</strong>
+                  <span>{"Ravindra Kishor Shahi Sports Stadium"}</span>
                 </div>
-                {"\n        "}
-                <div className={"about-point"}>
-                  <i className={"fas fa-check"}></i>
-                  <span>
-                    {"Self Defense — real-world practical techniques"}
-                  </span>
+                <div className={"about-fact"}>
+                  <strong>{"Training covers"}</strong>
+                  <span>{"Kyorugi · Poomsae · Self-defense"}</span>
                 </div>
-                {"\n        "}
-                <div className={"about-point"}>
-                  <i className={"fas fa-check"}></i>
-                  <span>{"Flexibility & Fitness conditioning"}</span>
-                </div>
-                {"\n        "}
-                <div className={"about-point"}>
-                  <i className={"fas fa-check"}></i>
-                  <span>{"Competition Training & mental toughness"}</span>
-                </div>
-                {"\n      "}
               </div>
               {"\n      "}
               <a
-                href={"#contact"}
+                href={"student.html?mode=signup"}
                 className={"btn"}
                 style={{ marginTop: "10px" }}
               >
@@ -361,7 +341,7 @@ export function Coach({ onToggleMenu, onProgram, onCloseProgram, program }) {
                 {'"A true martial artist builds character before medals."'}
               </div>
               {"\n      "}
-              <a href={"#contact"} className={"btn"}>
+              <a href={"student.html?mode=signup"} className={"btn"}>
                 <i className={"fas fa-users"}></i>
                 {" Train Under Coach"}
               </a>

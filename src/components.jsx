@@ -104,10 +104,17 @@ export function AboutSlideshow({ slides }) {
     [paused, setPaused] = useState(false);
   const animating = useRef(false),
     timeout = useRef(),
-    touch = useRef(0);
+    touch = useRef({ x: 0, y: 0 });
   const reduced = useRef(
     window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  useEffect(() => {
+    if (!slides.length) return;
+    setIndex((current) => Math.min(current, slides.length - 1));
+    setPrevious(-1);
+    animating.current = false;
+    clearTimeout(timeout.current);
+  }, [slides.length]);
   const go = (next) => {
     if (animating.current) return;
     const target = (next + slides.length) % slides.length;
@@ -136,10 +143,13 @@ export function AboutSlideshow({ slides }) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchStart={(e) => {
+        touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
       onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        const dx = e.changedTouches[0].clientX - touch.current.x;
+        const dy = e.changedTouches[0].clientY - touch.current.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(index + (dx < 0 ? 1 : -1));
       }}
     >
       <div className="slide-counter" id="slideCounter">
@@ -211,7 +221,8 @@ export function HomeGallery({ images }) {
   const [index, setIndex] = useState(0),
     [mobile, setMobile] = useState(window.innerWidth < 768),
     [opened, setOpened] = useState(false);
-  const touch = useRef(0),
+  const touch = useRef({ x: 0, y: 0 }),
+    suppressSwipeClick = useRef(false),
     trigger = useRef(null);
   const move = (delta) =>
     setIndex((i) => (i + delta + images.length) % images.length);
@@ -246,10 +257,18 @@ export function HomeGallery({ images }) {
       <div
         className="gallery-3d-wrap"
         id="gallery3d"
-        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+        onTouchStart={(e) => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          suppressSwipeClick.current = false;
+        }}
         onTouchEnd={(e) => {
-          const dx = touch.current - e.changedTouches[0].clientX;
-          if (Math.abs(dx) > 50) move(dx > 0 ? 1 : -1);
+          const dx = touch.current.x - e.changedTouches[0].clientX;
+          const dy = touch.current.y - e.changedTouches[0].clientY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            suppressSwipeClick.current = true;
+            move(dx > 0 ? 1 : -1);
+            window.setTimeout(() => { suppressSwipeClick.current = false; }, 450);
+          }
         }}
       >
         <div
@@ -284,6 +303,12 @@ export function HomeGallery({ images }) {
                       : "1px solid rgba(255,255,255,0.07)",
                 }}
                 onClick={(e) => {
+                  if (suppressSwipeClick.current) {
+                    suppressSwipeClick.current = false;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                  }
                   if (i === index) {
                     trigger.current = e.currentTarget;
                     setOpened(true);

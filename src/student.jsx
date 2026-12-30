@@ -7,10 +7,13 @@ const displayDate = (value) => value ? new Date(`${value}T00:00:00`).toLocaleDat
 
 function StudentPortal() {
   const [session, setSession] = useState(null);
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mode, setMode] = useState(() => new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "login");
   const [profile, setProfile] = useState(null);
+  const [signupRequest, setSignupRequest] = useState(null);
+  const [requestVersion, setRequestVersion] = useState(0);
   const [attendance, setAttendance] = useState([]);
   const [belts, setBelts] = useState([]);
   const [performance, setPerformance] = useState([]);
@@ -29,12 +32,19 @@ function StudentPortal() {
   useEffect(() => {
     let alive = true;
     async function loadStudent() {
-      setLoaded(false); setProfile(null); setAttendance([]); setBelts([]); setPerformance([]); setError("");
+      setLoaded(false); setProfile(null); setSignupRequest(null); setAttendance([]); setBelts([]); setPerformance([]); setError("");
       if (!session?.user?.email || !supabase) { setLoaded(true); return; }
       const { data: student, error: studentError } = await supabase.from("student_profiles").select("*").eq("email", session.user.email.toLowerCase()).maybeSingle();
       if (!alive) return;
       if (studentError) { setError(studentError.message); setLoaded(true); return; }
-      if (!student) { setLoaded(true); return; }
+      if (!student) {
+        const { data: request, error: requestError } = await supabase.from("student_signup_requests").select("status, created_at").eq("email", session.user.email.toLowerCase()).order("created_at", { ascending: false }).limit(1).maybeSingle();
+        if (!alive) return;
+        if (requestError) setError(requestError.message);
+        setSignupRequest(request || null);
+        setLoaded(true);
+        return;
+      }
       const [a, b, p] = await Promise.all([
         supabase.from("student_attendance").select("*").eq("student_id", student.id).order("attendance_date", { ascending: false }),
         supabase.from("student_belt_history").select("*").eq("student_id", student.id).order("awarded_on", { ascending: false }),
@@ -46,7 +56,7 @@ function StudentPortal() {
     }
     loadStudent();
     return () => { alive = false; };
-  }, [session]);
+  }, [session, requestVersion]);
 
   const attendanceStats = useMemo(() => {
     const counted = attendance.filter((item) => item.status !== "excused");
@@ -57,15 +67,22 @@ function StudentPortal() {
   async function submitAuth(event) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       const result = mode === "login"
-        ? await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password })
+        ? await supabase.auth.signInWithPassword({ email: normalizedEmail, password })
         : await supabase.auth.signUp({
-          email: email.trim().toLowerCase(), password,
+          email: normalizedEmail, password,
           options: { emailRedirectTo: "https://deoria-taekwondo.netlify.app/student.html" },
         });
       if (result.error) throw result.error;
-      if (mode === "signup" && !result.data.session) setMessage("Check your email for a confirmation link. Then return here and sign in.");
-      if (mode === "signup" && result.data.session) setMessage("Account created. If your association profile is already added, your dashboard will load shortly.");
+      if (mode === "signup") {
+        const { error: requestError } = await supabase.from("student_signup_requests").insert({ email: normalizedEmail, full_name: fullName.trim() });
+        if (requestError) throw new Error(`Your account was created, but the approval request could not be submitted: ${requestError.message}. Please contact the association.`);
+        setMessage(result.data.session
+          ? "Request sent. Please wait for the association admin to approve your student profile."
+          : "Confirmation email sent and approval request submitted. Confirm your email, then wait for the association admin to approve your student profile.");
+        if (result.data.session) setRequestVersion((version) => version + 1);
+      }
     } catch (authError) { setError(authError.message || "Could not sign in."); }
     finally { setBusy(false); }
   }
@@ -81,6 +98,7 @@ function StudentPortal() {
       <h1>{mode === "login" ? "Student portal" : "Create student login"}</h1>
       <p>Check your attendance, belt progress and coach feedback.</p>
       <form onSubmit={submitAuth}>
+        {mode === "signup" && <label>Student name<input type="text" autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required /></label>}
         <label>Email<input type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
         <label>Password<input type="password" minLength="8" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
         {error && <div className="student-message error">{error}</div>}
@@ -88,12 +106,12 @@ function StudentPortal() {
         <button className="student-primary" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
       </form>
       <p className="student-switch">{mode === "login" ? "First visit?" : "Already have an account?"} <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); }}>{mode === "login" ? "Create login" : "Sign in"}</button></p>
-      <small>Your association must add your student profile with this email before your records appear.</small>
+      <small>New student registrations are reviewed by the association before the student portal is enabled.</small>
     </section>
   </main>;
 
   if (!loaded) return <main className="student-loading">Loading your student dashboard…</main>;
-  if (!profile) return <main className="student-auth-page"><section className="student-auth-card student-no-profile"><div className="student-auth-mark">🔎</div><span className="student-eyebrow">STUDENT RECORD</span><h1>Profile not found</h1><p>{error || `There is no student profile linked to ${session.user.email}. Ask your coach to add this email in the admin portal, then sign in again.`}</p><button className="student-secondary" onClick={logout}>Sign out</button></section></main>;
+  if (!profile) return <main className="student-auth-page"><section className="student-auth-card student-no-profile"><div className="student-auth-mark">{signupRequest?.status === "pending" ? "⏳" : "🔎"}</div><span className="student-eyebrow">STUDENT RECORD</span><h1>{signupRequest?.status === "pending" ? "Awaiting approval" : signupRequest?.status === "rejected" ? "Contact the association" : "Profile not found"}</h1><p>{signupRequest?.status === "pending" ? `Your registration for ${session.user.email} has been received. Please wait for the association admin to approve it.` : signupRequest?.status === "rejected" ? `The registration for ${session.user.email} needs follow-up. Please contact your coach or the association.` : error || `There is no student profile linked to ${session.user.email}. Ask your coach to add this email or submit a new student registration.`}</p>{signupRequest?.status === "pending" && <button className="student-secondary" onClick={() => setRequestVersion((version) => version + 1)}>Check approval</button>}<button className="student-secondary" onClick={logout}>Sign out</button></section></main>;
 
   return <main className="student-dashboard">
     <header className="student-topbar"><a className="student-brand" href="index.html"><span>🥋</span><span>Deoria Taekwondo <small>STUDENT PORTAL</small></span></a><div><span className="student-signed-email">{session.user.email}</span><button className="student-secondary" onClick={logout}>Sign out</button></div></header>

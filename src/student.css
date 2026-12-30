@@ -6,6 +6,8 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #f0
 .student-auth-page { min-height:100vh; position:relative; display:grid; place-items:center; padding:30px 16px; background:radial-gradient(ellipse at 75% -5%,rgba(200,16,46,.17),transparent 44%),#07091a; }
 .student-back { position:absolute; left:6vw; top:27px; color:#cad4e5; text-decoration:none; font-size:13px; }
 .student-auth-card { width:min(460px,100%); padding:38px; background:rgba(12,16,40,.88); border:1px solid rgba(255,255,255,.11); border-radius:14px; box-shadow:0 26px 80px rgba(0,0,0,.36); }
+.student-no-profile { display:grid; gap:14px; }
+.student-no-profile > button { width:100%; }
 .student-auth-mark { font-size:40px; margin-bottom:16px; }
 .student-eyebrow { color:#f0b429; font:700 10px Orbitron,monospace; letter-spacing:2px; }
 .student-auth-card h1,.student-welcome h1 { font:58px/.96 "Bebas Neue",sans-serif; letter-spacing:1.8px; margin:12px 0 10px; }
@@ -84,3 +86,9 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #f0
 @media(max-width:820px) { .student-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .student-content-grid { grid-template-columns:1fr; } }
 @media(max-width:560px) { .student-topbar { min-height:66px; padding:0 5vw; } .student-brand { font-size:19px; } .student-signed-email { display:none; } .student-main { width:92vw; margin-top:33px; } .student-welcome { align-items:start; flex-direction:column; } .student-welcome h1 { font-size:54px; } .student-stat-card { min-height:123px; padding:12px; gap:8px; } .stat-icon { flex-basis:34px; height:34px; font-size:17px; } .student-stat-card strong { font-size:20px; } .student-card { padding:16px; } .performance-item { grid-template-columns:1fr auto; gap:7px 12px; } .performance-date { grid-column:1/-1; } .student-auth-card { padding:28px 22px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+@media(hover:none),(pointer:coarse) {
+  button, a { touch-action:manipulation; }
+  button:active:not(:disabled), a:active { filter:brightness(1.12); }
+  .student-primary, .student-secondary { min-height:48px; }
+  .student-switch button { min-height:44px; padding:8px 10px; }
+}

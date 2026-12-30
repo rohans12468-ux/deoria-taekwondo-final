@@ -6,6 +6,7 @@ import { images as poomsaeImages } from "./generated/poomsae.jsx";
 import { images as otherImages } from "./generated/other.jsx";
 import { aboutSlides as defaultAboutSlides } from "./generated/index.jsx";
 import { AdminStudents } from "./admin-students.jsx";
+import { parseVideoLink } from "./lib/video-links.js";
 import "./admin.css";
 
 const categoryLabels = { gallery: "Photos", poomsae: "Poomsae", other: "Other photos" };
@@ -19,13 +20,20 @@ function Admin() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [photos, setPhotos] = useState([]);
+  const [siteVideos, setSiteVideos] = useState([]);
+  const [openPhotoGroup, setOpenPhotoGroup] = useState(null);
   const [hero, setHero] = useState(null);
   const [aboutPhotoSlides, setAboutPhotoSlides] = useState(defaultAboutSlides);
+  const [openAboutSlide, setOpenAboutSlide] = useState(null);
   const [category, setCategory] = useState("gallery");
   const [aboutSlot, setAboutSlot] = useState("0");
   const [title, setTitle] = useState("");
   const [caption, setCaption] = useState("");
   const [file, setFile] = useState(null);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [videoTitle, setVideoTitle] = useState("");
+  const [videoDescription, setVideoDescription] = useState("");
+  const [videoCategory, setVideoCategory] = useState("training");
 
   useEffect(() => {
     if (!supabase) return;
@@ -47,6 +55,7 @@ function Admin() {
       }
       setIsAdmin(true);
       await loadPhotos();
+      await loadVideos();
       const [heroResult, aboutResult] = await Promise.all([
         supabase.from("site_settings").select("value").eq("key", "home_hero_image").maybeSingle(),
         supabase.from("site_settings").select("value").eq("key", "about_slides").maybeSingle(),
@@ -64,6 +73,72 @@ function Admin() {
     const { data, error: queryError } = await supabase.from("site_photos").select("*").order("created_at", { ascending: false });
     if (queryError) setError(queryError.message);
     else setPhotos(data || []);
+  }
+
+  async function loadVideos() {
+    const { data, error: queryError } = await supabase.from("site_videos").select("*").order("position", { ascending: true }).order("created_at", { ascending: false });
+    if (queryError) setError(`Video library could not load. Run supabase/video-library.sql in Supabase SQL Editor. (${queryError.message})`);
+    else setSiteVideos(data || []);
+  }
+
+  async function addVideo(event) {
+    event.preventDefault();
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const parsed = parseVideoLink(videoUrl);
+      const { error: saveError } = await supabase.from("site_videos").insert({
+        platform: parsed.platform,
+        source_url: parsed.sourceUrl,
+        title: videoTitle.trim(),
+        description: videoDescription.trim(),
+        category: videoCategory,
+        position: Math.max(0, ...siteVideos.map((video) => Number(video.position) || 0)) + 1,
+        is_published: true,
+      });
+      if (saveError) throw saveError;
+      setVideoUrl(""); setVideoTitle(""); setVideoDescription(""); setVideoCategory("training");
+      setNotice("Video added to the website.");
+      await loadVideos();
+    } catch (addError) {
+      setError(addError.message || "Could not add this video.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveVideo(video) {
+    setError(""); setNotice("");
+    try {
+      const parsed = parseVideoLink(video.source_url);
+      const { error: saveError } = await supabase.from("site_videos").update({
+        platform: parsed.platform,
+        source_url: parsed.sourceUrl,
+        title: video.title.trim(),
+        description: video.description.trim(),
+        category: video.category,
+        updated_at: new Date().toISOString(),
+      }).eq("id", video.id);
+      if (saveError) throw saveError;
+      setNotice("Video details saved.");
+      await loadVideos();
+    } catch (saveError) {
+      setError(saveError.message || "Could not save video details.");
+    }
+  }
+
+  async function toggleVideo(video) {
+    const { error: saveError } = await supabase.from("site_videos").update({ is_published: !video.is_published, updated_at: new Date().toISOString() }).eq("id", video.id);
+    if (saveError) setError(saveError.message);
+    else { setNotice(video.is_published ? "Video hidden from the website." : "Video is visible on the website."); await loadVideos(); }
+  }
+
+  async function removeVideo(video) {
+    if (!window.confirm(`Remove “${video.title || "this video"}” from the website?`)) return;
+    setBusy(true); setError("");
+    const { error: deleteError } = await supabase.from("site_videos").delete().eq("id", video.id);
+    if (deleteError) setError(deleteError.message);
+    else { setNotice("Video removed from the website."); await loadVideos(); }
+    setBusy(false);
   }
 
   async function login(event) {
@@ -118,17 +193,24 @@ function Admin() {
         setHero(value);
         setNotice("Homepage main photo updated.");
       } else if (category === "about") {
+        const isNewSlide = aboutSlot === "new";
+        if (isNewSlide && aboutPhotoSlides.length >= 10) throw new Error("The slideshow can contain up to 10 photos.");
         const slot = Number(aboutSlot);
-        const current = aboutPhotoSlides[slot] || {};
-        const label = title.trim() || current.label || `About photo ${slot + 1}`;
-        const nextSlides = aboutPhotoSlides.map((slide, index) => index === slot ? {
-          ...slide, src: asset.secure_url, public_id: asset.public_id,
+        const current = isNewSlide ? {} : (aboutPhotoSlides[slot] || {});
+        const label = title.trim() || current.label || `About photo ${aboutPhotoSlides.length + 1}`;
+        const nextSlide = {
+          ...current, src: asset.secure_url, public_id: asset.public_id,
           alt: label, label, sub: caption.trim() || current.sub || "Deoria Taekwondo",
-        } : slide);
+        };
+        const nextSlides = isNewSlide ? [...aboutPhotoSlides, nextSlide] : aboutPhotoSlides.map((slide, index) => index === slot ? nextSlide : slide);
         const { error: saveError } = await supabase.from("site_settings").upsert({ key: "about_slides", value: nextSlides }, { onConflict: "key" });
         if (saveError) throw saveError;
         setAboutPhotoSlides(nextSlides);
-        setNotice(`About slideshow photo ${slot + 1} updated.`);
+        if (isNewSlide) {
+          setAboutSlot(String(nextSlides.length - 1));
+          setOpenAboutSlide(nextSlides.length - 1);
+        }
+        setNotice(isNewSlide ? "Photo added to the About slideshow." : `About slideshow photo ${slot + 1} updated.`);
       } else {
         const { error: saveError } = await supabase.from("site_photos").insert({
           category, image_url: asset.secure_url, cloudinary_public_id: asset.public_id,
@@ -145,6 +227,22 @@ function Admin() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function saveAboutSlide(index, changes) {
+    const nextSlides = aboutPhotoSlides.map((slide, slideIndex) => slideIndex === index ? { ...slide, ...changes } : slide);
+    const { error: saveError } = await supabase.from("site_settings").upsert({ key: "about_slides", value: nextSlides }, { onConflict: "key" });
+    if (saveError) setError(saveError.message);
+    else { setAboutPhotoSlides(nextSlides); setNotice(`Slide ${index + 1} text saved.`); }
+  }
+
+  async function removeAboutSlide(index) {
+    if (aboutPhotoSlides.length <= 1) { setError("Keep at least one slide in the slideshow."); return; }
+    if (!window.confirm(`Remove slide ${index + 1} from the homepage slideshow?`)) return;
+    const nextSlides = aboutPhotoSlides.filter((_, slideIndex) => slideIndex !== index);
+    const { error: saveError } = await supabase.from("site_settings").upsert({ key: "about_slides", value: nextSlides }, { onConflict: "key" });
+    if (saveError) setError(saveError.message);
+    else { setAboutPhotoSlides(nextSlides); setAboutSlot("0"); setOpenAboutSlide(null); setNotice("Slide removed from the homepage slideshow."); }
   }
 
   async function importCurrentPhotos() {
@@ -227,7 +325,7 @@ function Admin() {
         <div className="admin-user"><a className="admin-secondary link-button" href="student.html">Student portal <i className="fas fa-arrow-up-right-from-square" /></a><span>{session.user.email}</span><button className="admin-secondary" onClick={logout}>Sign out</button></div>
       </header>
       <div className="admin-content">
-        <div className="admin-heading"><div><span className="admin-eyebrow">CONTENT MANAGEMENT</span><h1>Website photos</h1><p>Upload once here; the website updates from the database.</p></div><a className="admin-secondary link-button" href="index.html">View website <i className="fas fa-arrow-up-right-from-square" /></a></div>
+        <div className="admin-heading"><div><span className="admin-eyebrow">CONTENT MANAGEMENT</span><h1>Website content</h1><p>Manage photos and videos shown on the website.</p></div><a className="admin-secondary link-button" href="index.html">View website <i className="fas fa-arrow-up-right-from-square" /></a></div>
         {error && <div className="admin-alert error" role="alert">{error}</div>}
         {notice && <div className="admin-alert success" role="status">{notice}</div>}
         <section className="admin-panel hero-panel">
@@ -238,14 +336,14 @@ function Admin() {
           </div>
         </section>
         <section className="admin-panel">
-          <div className="admin-panel-head"><div><span className="admin-eyebrow">ABOUT DEORIA</span><h2>Homepage slideshow photos</h2><p>These five photos rotate in the About Deoria section. Choose a slide in the upload form below to replace its photo.</p></div></div>
-          <div className="about-admin-slides">{aboutPhotoSlides.map((slide, index) => <article className="about-admin-slide" key={`${index}-${slide.src}`}><img src={slide.src} alt={slide.alt || slide.label || `About slide ${index + 1}`} /><div><strong>Slide {String(index + 1).padStart(2, "0")}</strong><span>{slide.label || "About Deoria"}</span></div></article>)}</div>
+          <div className="admin-panel-head"><div><span className="admin-eyebrow">ABOUT DEORIA · {aboutPhotoSlides.length}/10</span><h2>Homepage slideshow</h2><p>Add up to 10 photos. Use fewer if you like; the slideshow loops through the slides you have. Edit each slide’s title and subtitle here.</p></div></div>
+          <div className="about-admin-slides">{aboutPhotoSlides.map((slide, index) => <AboutSlideCard key={`${index}-${slide.src}`} slide={slide} index={index} isOpen={openAboutSlide === index} onToggle={() => setOpenAboutSlide((current) => current === index ? null : index)} disabled={busy} onSave={saveAboutSlide} onDelete={removeAboutSlide} />)}</div>
         </section>
         <section className="admin-panel upload-panel">
           <div className="admin-panel-head"><div><span className="admin-eyebrow">ADD CONTENT</span><h2>Upload a photo</h2><p>Choose where it should appear and add a title or caption.</p></div></div>
           <form className="upload-form" onSubmit={upload}>
             <label>Show this photo in<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="gallery">Photos gallery</option><option value="poomsae">Poomsae event</option><option value="other">Other photos</option><option value="home">Homepage main cover</option><option value="about">About slideshow</option></select></label>
-            {category === "about" && <label>Replace slide<select value={aboutSlot} onChange={(event) => setAboutSlot(event.target.value)}>{aboutPhotoSlides.map((slide, index) => <option key={index} value={index}>Slide {index + 1} — {slide.label || "About Deoria"}</option>)}</select></label>}
+            {category === "about" && <label>{aboutSlot === "new" ? "Add new slide" : "Replace slide photo"}<select value={aboutSlot} onChange={(event) => setAboutSlot(event.target.value)}>{aboutPhotoSlides.map((slide, index) => <option key={index} value={index}>Slide {index + 1} — {slide.label || "About Deoria"}</option>)}{aboutPhotoSlides.length < 10 && <option value="new">＋ Add a new slide</option>}</select></label>}
             <label>Photo title<input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="For example: District championship 2026" /></label>
             {category !== "home" && <label>{category === "about" ? "Slideshow subtitle" : "Caption (optional)"}<input value={caption} onChange={(event) => setCaption(event.target.value)} placeholder={category === "about" ? "For example: State Championships" : "A short description"} /></label>}
             <label className="file-field">Image file<input type="file" accept="image/*" onChange={(event) => setFile(event.target.files?.[0] || null)} required /><span>JPG, PNG or WebP · up to 12 MB</span></label>
@@ -258,16 +356,69 @@ function Admin() {
         <section className="admin-panel photo-manager">
           <div className="admin-panel-head"><div><span className="admin-eyebrow">LIBRARY</span><h2>Managed photos <span className="count-pill">{photos.length}</span></h2></div><button className="admin-secondary" onClick={loadPhotos}>Refresh</button></div>
           {Object.entries(categoryLabels).map(([key, label]) => (
-            <div className="photo-group" key={key}><h3>{label} <span>{grouped[key].length}</span></h3>
-              {grouped[key].length ? <div className="admin-photo-grid">{grouped[key].map((photo) => <PhotoCard key={photo.id} photo={photo} onSave={savePhoto} onToggle={togglePublished} onDelete={removePhoto} disabled={busy} />)}</div> : <p className="empty-library">No managed photos in this section yet.</p>}
+            <div className="photo-group" key={key}>
+              <button className="photo-group-toggle" type="button" aria-expanded={openPhotoGroup === key} aria-controls={`photo-group-${key}`} onClick={() => setOpenPhotoGroup((current) => current === key ? null : key)}>
+                <span>{label} <small>{grouped[key].length}</small></span>
+                <i className={`fas fa-chevron-${openPhotoGroup === key ? "up" : "down"}`} aria-hidden="true" />
+              </button>
+              {openPhotoGroup === key && <div id={`photo-group-${key}`} className="photo-group-content">
+                {grouped[key].length ? <div className="admin-photo-grid">{grouped[key].map((photo) => <PhotoCard key={photo.id} photo={photo} onSave={savePhoto} onToggle={togglePublished} onDelete={removePhoto} disabled={busy} />)}</div> : <p className="empty-library">No managed photos in this section yet.</p>}
+              </div>}
             </div>
           ))}
         </section>
+        <section className="admin-panel video-manager">
+          <div className="admin-panel-head"><div><span className="admin-eyebrow">VIDEO LIBRARY</span><h2>Manage videos <span className="count-pill">{siteVideos.length}</span></h2><p>Paste a YouTube or public Instagram Reel/video link. It will appear on the Videos page.</p></div></div>
+          <form className="video-admin-form" onSubmit={addVideo}>
+            <label>Video title<input required maxLength={140} value={videoTitle} onChange={(event) => setVideoTitle(event.target.value)} placeholder="For example: District championship final" /></label>
+            <label>Category<select value={videoCategory} onChange={(event) => setVideoCategory(event.target.value)}><option value="training">Training</option><option value="competition">Competition</option></select></label>
+            <label className="video-url-field">YouTube or Instagram link<input type="url" required value={videoUrl} onChange={(event) => setVideoUrl(event.target.value)} placeholder="Paste the full video or Reel URL" /><small>Only public Instagram posts and Reels can be embedded.</small></label>
+            <label className="video-description-field">Description (optional)<input maxLength={500} value={videoDescription} onChange={(event) => setVideoDescription(event.target.value)} placeholder="Short description" /></label>
+            <div className="video-form-actions"><button className="admin-primary" disabled={busy || !videoTitle.trim() || !videoUrl.trim()}>{busy ? "Working…" : "Add video"}</button></div>
+          </form>
+          <div className="admin-video-list">
+            {siteVideos.length ? siteVideos.map((video) => <AdminVideoCard key={video.id} video={video} onSave={saveVideo} onToggle={toggleVideo} onDelete={removeVideo} disabled={busy} />) : <p className="empty-library">No videos in the library yet.</p>}
+          </div>
+        </section>
         <AdminStudents />
-        <p className="admin-footer-note">Photo files are stored in Cloudinary. Titles, categories, visibility and the homepage image setting are stored in Supabase.</p>
+        <p className="admin-footer-note">Photo files are stored in Cloudinary. Video links are embedded directly from YouTube or public Instagram posts. Content details and visibility are stored in Supabase.</p>
       </div>
     </main>
   );
+}
+
+function AboutSlideCard({ slide, index, isOpen, onToggle, onSave, onDelete, disabled }) {
+  const [draft, setDraft] = useState({ label: slide.label || "", sub: slide.sub || "" });
+  useEffect(() => setDraft({ label: slide.label || "", sub: slide.sub || "" }), [slide.label, slide.sub]);
+  return <article className={`about-admin-slide${isOpen ? " is-open" : ""}`}>
+    <button className="about-slide-summary" type="button" aria-expanded={isOpen} onClick={onToggle}>
+      <img src={slide.src} alt="" />
+      <span><strong>Slide {String(index + 1).padStart(2, "0")}</strong><small>{slide.label || "About Deoria"}</small></span>
+      <i className={`fas fa-chevron-${isOpen ? "up" : "down"}`} aria-hidden="true" />
+    </button>
+    {isOpen && <div className="about-slide-edit-fields">
+      <img className="about-slide-large-preview" src={slide.src} alt={slide.alt || slide.label || `About slide ${index + 1}`} />
+      <strong>Slide {String(index + 1).padStart(2, "0")}</strong>
+      <label>Title<input maxLength={80} value={draft.label} onChange={(event) => setDraft({ ...draft, label: event.target.value })} /></label>
+      <label>Subtitle<input maxLength={120} value={draft.sub} onChange={(event) => setDraft({ ...draft, sub: event.target.value })} /></label>
+      <div className="about-slide-edit-actions"><button className="admin-mini" type="button" disabled={disabled} onClick={() => onSave(index, { label: draft.label.trim(), alt: draft.label.trim() || `About slide ${index + 1}`, sub: draft.sub.trim() })}>Save text</button><button className="admin-mini danger" type="button" disabled={disabled} onClick={() => onDelete(index)}>Remove</button></div>
+    </div>}
+  </article>;
+}
+
+function AdminVideoCard({ video, onSave, onToggle, onDelete, disabled }) {
+  const [draft, setDraft] = useState({ title: video.title, source_url: video.source_url, description: video.description || "", category: video.category });
+  useEffect(() => setDraft({ title: video.title, source_url: video.source_url, description: video.description || "", category: video.category }), [video.title, video.source_url, video.description, video.category]);
+  return <article className={`admin-video-card${video.is_published ? "" : " is-hidden"}`}>
+    <div className="admin-video-card-head"><span className={`video-platform-tag ${video.platform}`}><i className={`fab ${video.platform === "instagram" ? "fa-instagram" : "fa-youtube"}`} /> {video.platform === "instagram" ? "Instagram" : "YouTube"}</span><a href={video.source_url} target="_blank" rel="noopener noreferrer">Open source <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /></a></div>
+    <div className="admin-video-fields">
+      <input aria-label="Video title" maxLength={140} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
+      <input aria-label="Video link" type="url" value={draft.source_url} onChange={(event) => setDraft({ ...draft, source_url: event.target.value })} />
+      <select aria-label="Video category" value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })}><option value="training">Training</option><option value="competition">Competition</option></select>
+      <input aria-label="Video description" maxLength={500} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} placeholder="Description" />
+    </div>
+    <div className="admin-video-actions"><button className="admin-mini" type="button" disabled={disabled} onClick={() => onSave({ ...video, ...draft })}>Save</button><button className="admin-mini" type="button" disabled={disabled} onClick={() => onToggle(video)}>{video.is_published ? "Hide" : "Show"}</button><button className="admin-mini danger" type="button" disabled={disabled} onClick={() => onDelete(video)}>Delete</button></div>
+  </article>;
 }
 
 function PhotoCard({ photo, onSave, onToggle, onDelete, disabled }) {
