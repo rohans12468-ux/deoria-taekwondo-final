@@ -452,6 +452,7 @@ export function TrainingRange({
   onProgram,
   onCloseProgram,
   program,
+  gallerySlides = homeImages,
 }) {
   return (
     <>
@@ -497,15 +498,15 @@ export function TrainingRange({
               </div>
               {"\n      "}
               <h2>
-                {"Training "}
-                <span>{"Gallery"}</span>
+                {"Association "}
+                <span>{"Highlights"}</span>
               </h2>
               {"\n      "}
               <div className={"red-line"}></div>
               {"\n      "}
               <p>
                 {
-                  "A glimpse into the discipline and passion at Deoria Taekwondo Association."
+                  "Training, achievements and moments from our Taekwondo community."
                 }
               </p>
               {"\n    "}
@@ -513,7 +514,7 @@ export function TrainingRange({
             {"\n  "}
           </div>
           {"\n  "}
-          <HomeGallery images={homeImages} />
+          <HomeGallery images={gallerySlides} />
           {"\n  "}
           {"\n"}
         </section>
@@ -1221,7 +1222,7 @@ export function Footer({ onToggleMenu, onProgram, onCloseProgram, program }) {
             {"\n    "}
           </div>
           {"\n    "}
-          <div className={"footer-col"}>
+          <div className={"footer-col footer-links"}>
             {"\n      "}
             <h4>{"Quick Links"}</h4>
             {"\n      "}
@@ -1241,17 +1242,6 @@ export function Footer({ onToggleMenu, onProgram, onCloseProgram, program }) {
             {"\n    "}
           </div>
           {"\n    "}
-          <div className={"footer-col"}>
-            {"\n      "}
-            <h4>{"Programs"}</h4>
-            {"\n      "}
-            <a href={"#programs"}>{"Kyorugi Sparring"}</a>
-            {"\n      "}
-            <a href={"#programs"}>{"Poomsae Forms"}</a>
-            {"\n      "}
-            <a href={"#programs"}>{"Self Defense"}</a>
-            {"\n    "}
-          </div>
           {"\n  "}
         </div>
         {"\n  "}

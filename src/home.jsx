@@ -12,6 +12,7 @@ import {
   Contact,
   Footer,
   aboutSlides,
+  homeImages,
 } from "./generated/index.jsx";
 import { ProgramModal, ScrollTop, usePageEffects } from "./components.jsx";
 import { Chat } from "./chat.jsx";
@@ -21,7 +22,8 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false),
     [program, setProgram] = useState(null),
     [heroImage, setHeroImage] = useState(null),
-    [aboutPhotoSlides, setAboutPhotoSlides] = useState(aboutSlides);
+    [aboutPhotoSlides, setAboutPhotoSlides] = useState(aboutSlides),
+    [gallerySlides, setGallerySlides] = useState(homeImages);
   const trigger = useRef(null);
   usePageEffects();
   useEffect(() => {
@@ -30,10 +32,12 @@ function Home() {
     Promise.all([
       supabase.from("site_settings").select("value").eq("key", "home_hero_image").maybeSingle(),
       supabase.from("site_settings").select("value").eq("key", "about_slides").maybeSingle(),
-    ]).then(([heroResult, aboutResult]) => {
+      supabase.from("site_settings").select("value").eq("key", "home_gallery_slides").maybeSingle(),
+    ]).then(([heroResult, aboutResult, galleryResult]) => {
       if (!alive) return;
       if (heroResult.data?.value?.url) setHeroImage(heroResult.data.value.url);
       if (Array.isArray(aboutResult.data?.value) && aboutResult.data.value.length) setAboutPhotoSlides(aboutResult.data.value);
+      if (Array.isArray(galleryResult.data?.value) && galleryResult.data.value.length) setGallerySlides(galleryResult.data.value);
     });
     return () => {
       alive = false;
@@ -87,7 +91,7 @@ function Home() {
       <ProgramModal program={program} onClose={closeProgram} />
       <Coach />
       <President />
-      <TrainingRange onProgram={openProgram} />
+      <TrainingRange onProgram={openProgram} gallerySlides={gallerySlides} />
       <Websites />
       <Contact />
       <Footer />

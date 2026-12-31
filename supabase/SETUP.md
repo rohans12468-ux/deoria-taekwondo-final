@@ -12,6 +12,8 @@ For admin-managed YouTube and Instagram videos, run `supabase/video-library.sql`
 
 For admin-managed photos in the homepage's **About Deoria** slideshow, run `supabase/about-slideshow.sql`. This lets the public homepage read the saved slide list; the admin can replace any of the five slides from the upload form.
 
+For the admin-managed homepage **Association Highlights** carousel, run `supabase/homepage-gallery.sql`. It updates the public read policy for the carousel's saved slide list.
+
 ## 2. Create the first admin login
 
 In Supabase open **Authentication → Users → Add user** and create the association admin with the email and password they will use at `/admin.html`. Then run this SQL in SQL Editor, replacing the email:
